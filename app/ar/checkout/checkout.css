@@ -1,0 +1,583 @@
+/* ===========================
+    Checkout Layout
+=========================== */
+.checkout {
+    background: #fff;
+    padding: 0px !important;
+    min-height: 100vh;
+    position: relative;
+}
+
+.checkout-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 76px;
+    /* 84px * 0.9 */
+    border-bottom: 1px solid #aaa1;
+    box-shadow: 0 0px 5.4px #aaa2;
+    background-color: #fff;
+}
+
+.checkout-header .container {
+    padding-top: 0;
+    padding-bottom: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.checkout-header .logo-checkout {
+    width: 198px;
+    /* 220px * 0.9 */
+    height: 21.6px;
+    /* 24px * 0.9 */
+    overflow: hidden;
+}
+
+.checkout-header .logo-checkout .logo-link {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.1rem;
+    color: #000;
+}
+
+.checkout-header .logo-link img {
+    height: 21.6px;
+    /* 24px * 0.9 */
+    width: fit-content;
+}
+
+.checkout-header .logo-link span {
+    font-family: 'Outfit', serif;
+    font-size: 18px;
+    /* 20px * 0.9 */
+    font-weight: 300;
+    height: 21.6px;
+    width: fit-content;
+    color: #222;
+}
+
+.checkout-header .btn-back {
+    padding: 0.54rem 1.26rem;
+    /* 0.6 / 1.4 * 0.9 */
+    background-color: #000;
+    font-size: 11.7px;
+    /* 13px * 0.9 */
+    line-height: 11.7px;
+    font-weight: 500;
+    color: #fff;
+    cursor: pointer;
+    transition: all 1s;
+    border: 2px solid transparent;
+}
+
+.checkout-header .btn-back:hover {
+    background-color: #333;
+    border: 2px solid #333;
+}
+
+.checkout .items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+    /* 120px * 0.9 */
+    align-items: center;
+    gap: 0rem;
+    margin-top: 54px;
+    /* 60px * 0.9 */
+    padding-bottom: 0;
+}
+
+.checkout .item {
+    padding: 2px;
+    padding: 1.8rem 1.8rem;
+    /* 2rem * 0.9 */
+    padding-top: 4.5rem;
+    /* 5rem * 0.9 */
+    padding-bottom: 7.2rem;
+    /* 8rem * 0.9 */
+    height: 140vh;
+}
+
+.checkout .item:nth-child(1) {
+    grid-column: span 3;
+    background-color: #fff;
+}
+
+.checkout .item:nth-child(2) {
+    grid-column: span 2;
+    background-color: #f8f8f877;
+    border-left: 1px solid #aaa3;
+}
+
+.checkout .title {
+    font-size: 24px;
+    line-height: 24px;
+    font-weight: 400 !important;
+    color: #333;
+    padding: 0 0;
+    height: 40px;
+    color: rgb(26, 25, 25);
+}
+
+.checkout.ar .title {
+    font-family: 'Cairo', sans-serif !important;
+}
+
+.checkout .term {
+    font-size: 12.6px;
+    /* 14px * 0.9 */
+    font-weight: 300;
+    color: #000;
+    padding: 0.67rem 0.67rem;
+    /* 0.75rem * 0.9 */
+    background-color: #dcf1ff;
+}
+
+.checkout .term.active {
+    background-color: #d0f9dd;
+}
+
+.checkout .term label {
+    font-size: 12.6px;
+    line-height: 12.6px;
+    font-weight: 300;
+    color: #000;
+    padding: 0rem 0.36rem;
+}
+
+.checkout .term input {
+    transform: translateY(1px);
+}
+
+/* ===========================
+    Checkout Form
+=========================== */
+.checkout-form {
+    width: 100%;
+    max-width: 558px;
+    /* 620px * 0.9 */
+    padding: 0;
+    padding-bottom: 5.4rem;
+    /* 6rem * 0.9 */
+    display: flex;
+    flex-direction: column;
+}
+
+.checkout-form .form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.67rem;
+    /* 0.75rem * 0.9 */
+    padding-top: 1.8rem;
+    /* 2rem * 0.9 */
+}
+
+.checkout-form .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+    /* 1rem * 0.9 */
+}
+
+.checkout-form .field {
+    display: flex;
+    flex-direction: column;
+    gap: 10.8px;
+    /* 12px * 0.9 */
+    padding-bottom: 1.08rem;
+    /* 1.2rem * 0.9 */
+}
+
+.checkout-form .field .label-text {
+    font-size: 11.7px;
+    line-height: 11.7px;
+    color: #444;
+    padding: 0 3.6px;
+}
+
+.checkout-form .field .input {
+    width: 100%;
+    padding: 10.8px 12.6px;
+    /* 12 / 14 * 0.9 */
+    background: #fafafa;
+    border: 1px solid #aaa2;
+    border-radius: 4px;
+    outline: none;
+    font-size: 13.5px;
+    /* 15px * 0.9 */
+    line-height: 13.5px;
+    color: #333;
+    box-sizing: border-box;
+}
+
+.checkout-form .field textarea {
+    resize: vertical;
+    font-size: 13.5px;
+    line-height: 21.6px;
+    /* 24px * 0.9 */
+    min-height: 126px;
+    /* 140px * 0.9 */
+    padding-top: 23.4px;
+    /* 26px * 0.9 */
+}
+
+.checkout-form .field .input::placeholder {
+    color: #545d62;
+    font-weight: 400;
+    font-size: 12.6px;
+}
+
+.checkout-form .invalid-note {
+    font-size: 12.6px;
+    padding: 7.2px 10.8px;
+    border-radius: 8px;
+}
+
+.checkout-form .msg {
+    width: 100%;
+    height: 36px;
+    /* 40px * 0.9 */
+    display: block;
+}
+
+.checkout-form .success-note {
+    font-size: 12.6px;
+    line-height: 18.9px;
+    /* 21px * 0.9 */
+    padding: 0.45rem 0.9rem;
+}
+
+/* ===========================
+    Delivery
+=========================== */
+.checkout-form .field .delivery {
+    padding: 0.9rem 0rem;
+    gap: 0.9rem;
+}
+
+.delivery input {
+    height: 12.6px;
+}
+
+.delivery span {
+    font-size: 12.6px;
+    padding: 0 12.6px;
+}
+
+/* ===========================
+    Checkout Card
+=========================== */
+.checkout-card {
+    width: 100%;
+    max-width: 580px;
+    margin: 0 auto;
+    padding: 0rem;
+}
+
+.checkout-card .content-card {
+    padding: 1rem 0;
+}
+
+.checkout-card .content-card .line {
+    padding: 1.2rem 0rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+
+.checkout-card .content-card .col-line {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.checkout-card .content-card li .name {
+    font-size: 12.5px;
+    height: 18px;
+    padding: 5px 0px;
+}
+
+.checkout-card .content-card li .price {
+    font-size: 12px;
+}
+
+.checkout-card .content-card .line.save .name {
+    color: rgb(39, 161, 27);
+}
+
+.checkout-card .content-card .line.save .subtotal {
+    color: rgb(39, 161, 27);
+}
+
+.checkout-card .coupon .row {
+    font-size: 12.6px;
+    height: 27px;
+    /* 30px * 0.9 */
+}
+
+.checkout-card .coupon strong {
+    font-size: 12.6px;
+}
+
+.checkout-card .total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 22px;
+    padding: 1.8rem 0;
+    margin-top: 18px;
+}
+
+.checkout .total {
+    font-size: 20px;
+    font-weight: 600;
+    padding: 0.5rem 0;
+}
+
+.checkout.ar .total {
+    font-family: 'Cairo', sans-serif !important;
+    font-size: 20px;
+    font-weight: 600;
+    padding: 0.5rem 0;
+    color: #333;
+}
+
+/* ===========================
+    Actions
+=========================== */
+.actions {
+    padding: 0.9rem 0;
+}
+
+.actions .btn-confirm {
+    background-color: #e43e3e;
+    color: #fff;
+    padding: 1rem 2.4rem;
+    font-size: 13.5px;
+    line-height: 13.5px;
+    border: none;
+    cursor: pointer;
+    transition: all 1s;
+}
+
+.actions .btn-confirm:hover {
+    background-color: #000;
+    color: #fff;
+}
+
+.order-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 800px;
+}
+
+.order-search {
+    width: 100%;
+    max-width: 240px;
+    border: 1px solid #aaa4;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-8px);
+}
+.checkout .error-msg{
+    color: #555;
+}
+.order-search input {
+    width: 100%;
+    padding: 1rem 0.5rem;
+    background-color: #fff;
+    font-size: 13px;
+    line-height: 13px;
+    border: none;
+    display: flex;
+    gap: 1rem;
+    outline: none;
+    height: 34px;
+}
+
+.order-search button {
+    background-color: transparent;
+    padding: 0.2rem 0.5rem;
+    padding-right: 1rem;
+    height: 30px;
+    border: 0px solid transparent;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: all 1s;
+
+}
+
+.order-search button:hover {
+    transform: scale(1.1);
+    opacity: 1;
+
+}
+
+
+
+
+.order-info .order-meta {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 14px;
+    padding: 1rem 1rem;
+    padding-top: 3rem;
+    background-color: rgba(189, 197, 209, 0.067);
+    margin-top: 2rem;
+
+
+}
+
+
+
+
+
+.order-info .order-status {
+
+    width: fit-content;
+
+    padding: 12px 24px;
+
+    font-size: 14px;
+
+    line-height: 14px;
+
+    font-weight: 200;
+
+    text-transform: capitalize;
+
+    border-radius: 1rem !important;
+
+    margin-top: -1.2rem;
+
+    margin-bottom: 2rem;
+
+}
+
+
+
+
+
+.order-info .order-status.pending {
+    background: rgba(248, 212, 144, 0.12);
+    color: #e06e03;
+    font-weight: 500;
+
+}
+
+
+
+.order-info .order-status.completed {
+    background: rgba(181, 249, 184, 0.2);
+    font-weight: 500;
+    color: #06851e;
+
+}
+
+
+
+.order-info .order-status.shipped {
+    background: rgb(78, 176, 241, 0.1);
+    font-weight: 500;
+    color: #02427b;
+
+}
+
+
+
+.order-info .order-status.canceled {
+    background: rgba(249, 157, 157, 0.2);
+    font-weight: 500;
+    color: #f32020;
+
+}
+
+
+
+.order-info .order-status-text {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 16px;
+    line-height: 28px;
+    font-style: italic;
+    font-weight: 400;
+    color: #333;
+}
+
+.order-info .order-content .order-date {
+    font-size: 12.6px;
+    line-height: 12.6px;
+}
+
+.copyright-sm {
+    padding: 25px 0;
+    background-color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.copyright-sm p {
+    font-size: 12.5px;
+    color: #fffa;
+}
+
+@media (max-width:900px) {
+    .checkout .items {
+        display: flex !important;
+        flex-direction: column;
+        padding: 2rem 0rem;
+        min-height: 95vh;
+    }
+
+    .checkout .item {
+        width: 100%;
+        padding: 1.8rem 0.9rem;
+        padding-top: 3.6rem;
+        height: fit-content;
+        padding: 2rem 1rem;
+    }
+
+
+    .checkout-card .content-card li .name {
+        font-size: 12.6px;
+        height: 18px;
+    }
+
+
+    .order-info .order-meta {
+        border: 1px solid #aaa2;
+        background-color: transparent;
+        margin-top: 2rem;
+        border-radius: .2rem;
+    }
+    .order-heading{
+        display: flex;
+        flex-direction: column;
+    }
+
+    .copyright{
+        position: fixed;
+        bottom:0;
+        left: 0;
+        width: 100%;
+        height: 50px;
+        background-color: #000;
+    }
+}

@@ -1,0 +1,32 @@
+{
+    "short_name": "ERAVIST",
+    "name": "Eravist – Premium Backpacks & Travel Gear",
+    "description": "Premium backpacks built for urban travel and adventures. Available in Morocco.",
+    "icons": [
+      {
+        "src": "/favicon-192.png",
+        "type": "image/png",
+        "sizes": "192x192",
+        "purpose": "any"
+      },
+      {
+        "src": "/favicon-192.png",
+        "type": "image/png",
+        "sizes": "192x192",
+        "purpose": "maskable"
+      },
+      {
+        "src": "/favicon-512.png",
+        "type": "image/png",
+        "sizes": "512x512",
+        "purpose": "any"
+      }
+    ],
+    "start_url": "/",
+    "display": "standalone",
+    "theme_color": "#000000",
+    "background_color": "#ffffff",
+    "orientation": "portrait",
+    "scope": "/",
+    "lang": "en-US"
+  }
