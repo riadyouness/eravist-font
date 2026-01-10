@@ -30,16 +30,16 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   compress: true,
 
-  /*
+ 
   async headers() {
-   return [
+    return [
       {
         source: '/(.*)',
         headers: securityHeaders,
       },
     ];
   },
-*/
+
   images: {
     // vercel   unoptimized: false,
     unoptimized: true,
@@ -60,7 +60,7 @@ const nextConfig: NextConfig = {
       }
     ],
   },
-
+  
   compiler: {
     removeConsole: process.env.NODE_ENV === "production", 
   },
