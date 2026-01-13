@@ -98,6 +98,9 @@ function Header() {
          segments[1] = lng;
          const newPath = segments.join('/');
          router.push(newPath);
+         window.location.assign(newPath);
+         document.documentElement.dir = lng === 'ar' ? "rtl" : "ltr";
+
       }
    };
 

@@ -30,7 +30,7 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   compress: true,
 
- 
+ /*
   async headers() {
     return [
       {
@@ -39,6 +39,8 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+
+  */
 
   images: {
     // vercel   unoptimized: false,
@@ -49,12 +51,12 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'copo-production.up.railway.app',
+        hostname: 'backend-production-fef5.up.railway.app',
         pathname: '/**',
       },
       {
         protocol: 'http',
-        hostname: '192.168.1.100',
+        hostname: '192.168.1.19',
         port: '5000',
         pathname: '/**',
       }

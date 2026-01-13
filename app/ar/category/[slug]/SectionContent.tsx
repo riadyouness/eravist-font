@@ -18,7 +18,7 @@ interface Product {
     image: string;
     price: number;
     discount: number;
-    size: string;
+    size: number;
     color: string;
     color_ar: string; // Ajouté pour la traduction des couleurs
     stock: string;
@@ -82,9 +82,11 @@ const SectionContentAr = ({ initialProducts, categoryName }: Props) => {
 
                         <div className="filter-row">
                             <div className="filter-left">
-                                <span>
-                                    اكتشف {totalItems} منتجات في  <strong>{categoryName} </strong> متوفرة حالياً
-                                </span>
+                                {totalItems > 1 &&
+                                    <span>
+                                        اكتشف {totalItems} منتجات في  <strong>{categoryName} </strong> متوفرة حالياً
+                                    </span>
+                                }
                             </div>
 
                             <div className="filter-right">
@@ -97,70 +99,79 @@ const SectionContentAr = ({ initialProducts, categoryName }: Props) => {
 
                     <div className="products-items products-items-4">
                         {visibleProducts.map((product, i) => (
-                            <div key={product.id} className="product-box">
-                                <Link href={`/ar/product/${product.slug}`}>
-                                    <div className="image">
-                                        <Image
-                                            src={API_URL + product.image}
-                                            alt={product.name_ar}
-                                            width={390}
-                                            height={390}
-                                            priority={i === 0}
-                                            sizes="(max-width: 428px) 50vw, 25vw"
-                                        />
-                                    </div>
-                                </Link>
-
-                                <div className="meta">
-                                    <h2 className="product-name">
+                            <>
+                                {product.image &&
+                                    <div key={product.id} className="product-box">
                                         <Link href={`/ar/product/${product.slug}`}>
-                                            {product.name_ar}
+                                            <div className="image">
+                                                <Image
+                                                    src={API_URL + product.image}
+                                                    alt={product.name_ar}
+                                                    width={390}
+                                                    height={390}
+                                                    priority={i === 0}
+                                                    sizes="(max-width: 428px) 50vw, 25vw"
+                                                />
+                                            </div>
                                         </Link>
-                                    </h2>
 
-                                    <div className="subtitle">
-                                        {product.color_ar || product.color} • {product.size}
+                                        <div className="meta">
+                                            <h2 className="product-name">
+                                                <Link href={`/ar/product/${product.slug}`}>
+                                                    {product.name_ar}
+                                                </Link>
+                                            </h2>
+
+
+                                            <div className="subtitle">
+                                                {product.color_ar}
+                                                {product.size > 0 && (
+                                                    <span> • {product.size} لتر</span>
+                                                )}
+                                            </div>
+
+                                            <p className="price">
+                                                {product.finalPrice.toFixed(2)} <small>درهم</small>
+                                            </p>
+
+                                            {product.discount > 0 && (
+                                                <p className="old">
+                                                    {product.price.toFixed(2)} <small>درهم</small>
+                                                </p>
+                                            )}
+                                        </div>
+
+                                        <div className="icons">
+                                            <button
+                                                className="icon icon-wish"
+                                                aria-label="أضف إلى قائمة الأمنيات"
+                                                onClick={() => cart.addToWishlist(product.id)}
+                                            >
+                                                <i className="icon-dark-heart"></i>
+                                            </button>
+
+                                            {Number(product.stock) > Number(product.sold) ? (
+                                                <button
+                                                    className="icon icon-cart"
+                                                    aria-label="أضف إلى السلة"
+                                                    onClick={() => cart.addToCartlist(product.id)}
+                                                >
+                                                    <i className="icon-dark-shopping"></i>
+                                                </button>
+                                            ) : (
+                                                <span></span>
+                                            )}
+                                        </div>
+
+                                        {Number(product.stock) > Number(product.sold) ? (
+                                            <span></span>
+                                        ) : (
+                                            <div className="sold ar">نفذت الكمية</div>
+                                        )}
                                     </div>
+                                }
+                            </>
 
-                                    <p className="price">
-                                        {product.finalPrice.toFixed(2)} <small>درهم</small>
-                                    </p>
-
-                                    {product.discount > 0 && (
-                                        <p className="old">
-                                            {product.price.toFixed(2)} <small>درهم</small>
-                                        </p>
-                                    )}
-                                </div>
-
-                                <div className="icons">
-                                    <button
-                                        className="icon icon-wish"
-                                        aria-label="أضف إلى قائمة الأمنيات"
-                                        onClick={() => cart.addToWishlist(product.id)}
-                                    >
-                                        <i className="icon-dark-heart"></i>
-                                    </button>
-
-                                    {Number(product.stock) > Number(product.sold) ? (
-                                        <button
-                                            className="icon icon-cart"
-                                            aria-label="أضف إلى السلة"
-                                            onClick={() => cart.addToCartlist(product.id)}
-                                        >
-                                            <i className="icon-dark-shopping"></i>
-                                        </button>
-                                    ) : (
-                                        <span></span>
-                                    )}
-                                </div>
-
-                                {Number(product.stock) > Number(product.sold) ? (
-                                    <span></span>
-                                ) : (
-                                    <div className="sold ar">نفذت الكمية</div>
-                                )}
-                            </div>
                         ))}
 
                         {/* Skeleton/Placeholder pour maintenir la grille */}

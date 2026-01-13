@@ -45,7 +45,7 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
   const [averageRating, setAverageRating] = useState(0);
   const [openFaqID, setOpenFaqID] = useState(0);
   const [displayZoom, setDisplayZoom] = useState(false);
-const [ reviewsAR ,setReviewsAR]= useState([])
+  const [reviewsAR, setReviewsAR] = useState([])
   const images: string[] = [
     product.image,
     product.image_1,
@@ -225,9 +225,14 @@ const [ reviewsAR ,setReviewsAR]= useState([])
                   <li>
                     <i className="icon-true"></i> اللون : {productColor}
                   </li>
-                  <li>
-                    <i className="icon-true"></i> السعة : {product.size} لتر
-                  </li>
+
+
+                  {product.size > 0 && (
+                    <li>
+                      <i className="icon-true"></i> السعة : {product.size} لتر
+                    </li>
+                  )}
+                  
                   {product.material_ar &&
                     <li>
                       <i className="icon-true"></i> المادة : {product.material_ar}

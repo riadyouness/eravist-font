@@ -17,7 +17,7 @@ interface Product {
     image: string;
     price: number;
     discount: number;
-    size: string;
+    size: number;
     color: string;
     stock: string;
     sold: string;
@@ -82,9 +82,11 @@ const SectionContent = ({ initialProducts, categoryName }: Props) => {
 
                         <div className="filter-row">
                             <div className="filter-left">
-                                <span>
-                                    Discover {totalItems} items out of ({categoryName}) available
-                                </span>
+                                {totalItems > 1 &&
+                                    <span>
+                                        Discover {totalItems} items out of ({categoryName}) available
+                                    </span>
+                                }
                             </div>
 
                             <div className="filter-right">
@@ -97,70 +99,77 @@ const SectionContent = ({ initialProducts, categoryName }: Props) => {
 
                     <div className="products-items products-items-4">
                         {visibleProducts.map((product, i) => (
-                            <div key={product.id} className="product-box">
-                                <Link href={`/en/product/${product.slug}`}>
-                                    <div className="image">
-                                        <Image
-                                            src={API_URL + product.image}
-                                            alt={product.name}
-                                            width={390}
-                                            height={390}
-                                            priority={i === 0}
-                                            sizes="(max-width: 428px) 50vw, 25vw"
-                                        />
-                                    </div>
-                                </Link>
-
-                                <div className="meta">
-                                    <h2 className="product-name">
+                            <>
+                                {product.image &&
+                                    <div key={product.id} className="product-box">
                                         <Link href={`/en/product/${product.slug}`}>
-                                            {product.name}
+                                            <div className="image">
+                                                <Image
+                                                    src={API_URL + product.image}
+                                                    alt={product.name}
+                                                    width={390}
+                                                    height={390}
+                                                    priority={i === 0}
+                                                    sizes="(max-width: 428px) 50vw, 25vw"
+                                                />
+                                            </div>
                                         </Link>
-                                    </h2>
 
-                                    <div className="subtitle">
-                                        {product.color} • {product.size} L
+                                        <div className="meta">
+                                            <h2 className="product-name">
+                                                <Link href={`/en/product/${product.slug}`}>
+                                                    {product.name}
+                                                </Link>
+                                            </h2>
+
+                                            <div className="subtitle">{product.color}
+                                                {product.size > 0 && (
+                                                    <span> • {product.size} L</span>
+                                                )}
+                                            </div>
+
+                                            <p className="price">
+                                                {product.finalPrice.toFixed(2)} <small>MAD</small>
+                                            </p>
+
+                                            {product.discount > 0 && (
+                                                <p className="old">
+                                                    {product.price.toFixed(2)} <small>MAD</small>
+                                                </p>
+                                            )}
+                                        </div>
+
+                                        <div className="icons">
+                                            <button
+                                                className="icon icon-wish"
+                                                aria-label="Add to Wishlist"
+                                                onClick={() => cart.addToWishlist(product.id)}
+                                            >
+                                                <i className="icon-dark-heart"></i>
+                                            </button>
+
+                                            {product.stock > product.sold ?
+
+                                                <button
+                                                    className="icon icon-cart"
+                                                    aria-label="Add to Cart"
+                                                    onClick={() => cart.addToCartlist(product.id)}
+                                                >
+                                                    <i className="icon-dark-shopping"></i>
+                                                </button>
+                                                : <span ></span>
+                                            }
+
+
+                                        </div>
+                                        {product.stock > product.sold ?
+                                            <span ></span>
+                                            : <div className="sold">out of stock</div>
+                                        }
                                     </div>
-
-                                    <p className="price">
-                                        {product.finalPrice.toFixed(2)} <small>MAD</small>
-                                    </p>
-
-                                    {product.discount > 0 && (
-                                        <p className="old">
-                                            {product.price.toFixed(2)} <small>MAD</small>
-                                        </p>
-                                    )}
-                                </div>
-
-                                <div className="icons">
-                                    <button
-                                        className="icon icon-wish"
-                                        aria-label="Add to Wishlist"
-                                        onClick={() => cart.addToWishlist(product.id)}
-                                    >
-                                        <i className="icon-dark-heart"></i>
-                                    </button>
-
-                                    {product.stock > product.sold ?
-
-                                        <button
-                                            className="icon icon-cart"
-                                            aria-label="Add to Cart"
-                                            onClick={() => cart.addToCartlist(product.id)}
-                                        >
-                                            <i className="icon-dark-shopping"></i>
-                                        </button>
-                                        : <span ></span>
-                                    }
-
-
-                                </div>
-                                {product.stock > product.sold ?
-                                    <span ></span>
-                                    : <div className="sold">out of stock</div>
                                 }
-                            </div>
+                            </>
+
                         ))}
 
                         {Array.from({ length: Math.max(0, 6 - visibleProducts.length) }).map((_, i) => (

@@ -156,8 +156,8 @@ export default async function ProductPage({ params }: { params: { slug: string }
       <ProductClient product={product} reviews={reviews} faqs={faqs} similars={similars.products}  />
       <Services />
 
-      <footer className="footer-main-sm">
-        <div className="copyright-sm">
+      <footer className="footer-main-pr">
+        <div className="copyright-pr">
           <p>© Tous Droits Réservés | 2022 - 2025 ERAVIST STORES.</p>
         </div>
       </footer>

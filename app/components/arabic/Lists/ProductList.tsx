@@ -133,7 +133,13 @@ const ProductList: React.FC<ProductListProps> = ({ title }) => {
                                             </Link>
                                         </h2>
 
-                                        <div className="subtitle">{product.color_ar} • {product.size} لتر</div>
+                                        
+                                        <div className="subtitle">{product.color_ar}
+                                            {product.size > 0 && (
+                                               <span> • {product.size} لتر</span>
+                                            )}
+                                        </div>
+                                        
                                         <p className="price">{product.finalPrice} <small>درهم</small> </p>
                                         {Number(product.discount) > 0 && (
                                             <p className="old">{product.price} <small>درهم</small> </p>

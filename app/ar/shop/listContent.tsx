@@ -22,7 +22,7 @@ interface Product {
     discount: number;
     sold: number;
     stock: number;
-    size: string;
+    size: number;
     color_ar: string; // Changed from color_fr
 }
 
@@ -135,8 +135,13 @@ const ListContent: React.FC<Props> = ({ products, titleName }) => {
                                             </Link>
                                         </h2>
 
+
+                                                                 
                                         <div className="subtitle">
-                                            {product.color_ar} • {product.size} لتر
+                                            {product.color_ar}
+                                            {product.size > 0 && (
+                                                <span> • {product.size} لتر</span>
+                                            )}
                                         </div>
 
                                         <p className="price">

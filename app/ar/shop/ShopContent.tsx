@@ -19,7 +19,7 @@ interface Product {
     discount: number;
     sold: number;
     stock: number;
-    size: string;
+    size: number;
     color: string;
     color_ar: string; // Changed from color_fr
     category: number;
@@ -301,7 +301,14 @@ const ShopContent = () => {
                                                 {product.name_ar}
                                             </Link>
                                         </h2>
-                                        <div className="subtitle">{product.color_ar} • {product.size} لتر</div>
+                                        
+                                        <div className="subtitle">
+                                            {product.color_ar}
+                                            {product.size > 0 && (
+                                                <span> • {product.size} لتر</span>
+                                            )}
+                                        </div>
+
                                         <p className="price">{getNewPrice(product.price, product.discount)} <small>درهم</small></p>
                                         {product.discount > 0 && <p className="old">{product.price} <small>درهم</small></p>}
                                     </div>

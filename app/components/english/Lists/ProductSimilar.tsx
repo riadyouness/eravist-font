@@ -29,10 +29,10 @@ interface ProductListProps {
 const ProductSimilar: React.FC<ProductListProps> = ({ products }) => {
     const API_URL = process.env.NEXT_PUBLIC_API_URL || "";
 
-  
+
     const updatedProducts = useMemo(() => {
         if (!products || !Array.isArray(products)) return [];
-        
+
         return products.slice(0, 6).map((p) => {
             const price = Number(p.price) || 0;
             const discount = Number(p.discount) || 0;
@@ -45,8 +45,8 @@ const ProductSimilar: React.FC<ProductListProps> = ({ products }) => {
         });
     }, [products]);
 
-    if ( !products || products.length === 0) {
-        return <div className="p-4 text-center">Loading Products...</div>; 
+    if (!products || products.length === 0) {
+        return <div className="p-4 text-center">Loading Products...</div>;
     }
     const cart = useContext(CartContext);
 
@@ -89,7 +89,11 @@ const ProductSimilar: React.FC<ProductListProps> = ({ products }) => {
                                         {product.name}
                                     </Link>
                                 </h2>
-                                <div className="subtitle">{product.color} • {product.size} L</div>
+                                <div className="subtitle">{product.color}
+                                    {product.size > 0 && (
+                                        <span> • {product.size} L</span>
+                                    )}
+                                </div>
                                 <p className="price">{product.finalPrice.toFixed(2)} <small>MAD</small> </p>
                                 {product.discount > 0 && (
                                     <p className="old">{product.price} <small>MAD</small> </p>

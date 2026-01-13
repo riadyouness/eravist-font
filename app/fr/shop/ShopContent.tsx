@@ -34,7 +34,7 @@ interface Product {
 
     stock: number;
 
-    size: string;
+    size: number;
 
     color: string;
     color_fr: string;
@@ -330,7 +330,13 @@ const ShopContent = () => {
                                                 {product.name_fr}
                                             </Link>
                                         </h2>
-                                        <div className="subtitle">{product.color_fr} • {product.size} L</div>
+                                        <div className="subtitle">
+                                            {product.color_fr}
+                                            {product.size > 0 && (
+                                                <span> • {product.size} L</span>
+                                            )}
+                                        </div>
+                                       
                                         <p className="price">{getNewPrice(product.price, product.discount)} <small>MAD</small></p>
                                         {product.discount > 0 && <p className="old">{product.price} <small>MAD</small></p>}
                                     </div>

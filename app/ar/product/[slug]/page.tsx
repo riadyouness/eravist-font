@@ -9,9 +9,9 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL!;
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL!;
 
 async function getProduct(slug: string) {
-  //console.log(`${API_URL}/api/ar/products/slug/${slug}`)
+  console.log(`${API_URL}/api/ar/products/slug/${slug}`)
   const res = await fetch(`${API_URL}/api/ar/products/slug/${slug}`, { 
-   // next: { revalidate: 600 }
+    next: { revalidate: 600 }
   });
   if (!res.ok) return null;
   return res.json();
@@ -157,8 +157,8 @@ export default async function ProductPage({ params }: { params: { slug: string }
 
       <Services />
 
-      <footer className="footer-main-sm">
-        <div className="copyright-sm">
+      <footer className="footer-main-pr">
+        <div className="copyright-pr">
           <p>© جميع الحقوق محفوظة | 2022 - 2026 ERAVIST STORES.</p>
         </div>
       </footer>

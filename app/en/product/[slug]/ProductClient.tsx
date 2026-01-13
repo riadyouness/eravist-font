@@ -65,9 +65,9 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
   const [averageRating, setAverageRating] = useState(0);
   const [openFaqID, setOpenFaqID] = useState(0);
   const [displayZoom, setDisplayZoom] = useState(false);
-  const [ reviewsEN ,setReviewsEN]= useState([])
+  const [reviewsEN, setReviewsEN] = useState([])
 
-  
+
   const images: string[] = [
     product.image,
     product.image_1,
@@ -99,7 +99,7 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
 
 
     const Reviews_EN = reviews.sort((a: any, b: any) => {
-      const isPureEnglish = (text:any) => {
+      const isPureEnglish = (text: any) => {
         const hasArabic = /[\u0600-\u06FF]/.test(text || "");
         const hasFrenchAccents = /[éàèùâêîôûç]/i.test(text || "");
         return !hasArabic && !hasFrenchAccents;
@@ -272,9 +272,14 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
                   <li>
                     <i className="icon-true"></i> Color: {product.color}
                   </li>
-                  <li>
-                    <i className="icon-true"></i> Capacity: {product.size} L
-                  </li>
+
+
+
+                  {product.size > 0 && (
+                    <li>
+                      <i className="icon-true"></i> Capacity: {product.size} L
+                    </li>
+                  )}
 
                   {product.material &&
                     <li>

@@ -19,7 +19,7 @@ interface Product {
     discount: number;
     sold: number;
     stock: number;
-    size: string;
+    size: number;
     color: string;
 }
 
@@ -136,10 +136,14 @@ const ListContent: React.FC<Props> = ({ products, titleName }) => {
                                             </Link>
                                         </h2>
 
-                                        <div className="subtitle">
-                                            {product.color} • {product.size} L
-                                        </div>
 
+                                        <div className="subtitle">
+                                            {product.color}
+                                            {product.size > 0 && (
+                                                <span> • {product.size} L</span>
+                                            )}
+                                        </div>
+                                        
                                         <p className="price">
                                             {product.finalPrice.toFixed(2)} <small>MAD</small>
                                         </p>

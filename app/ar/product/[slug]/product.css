@@ -1233,24 +1233,23 @@
 
 
 
-
-.footer-main-sm {
+.footer-main-pr {
   position: relative;
   z-index: 100;
-  background: linear-gradient(to left, #414c53, #414c53, rgb(59, 71, 78), #414c53);
+  background: #111;
   color: #fff;
   padding: 15px 0;
   padding-top: 20px;
   overflow: hidden;
 }
 
-.footer-main-sm .copyright-sm {
+.footer-main-pr .copyright-pr {
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.footer-main-sm .copyright-sm p {
+.footer-main-pr .copyright-pr p {
   font-size: 13px;
   line-height: 13px;
   font-weight: 400;

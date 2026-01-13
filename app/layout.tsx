@@ -1,15 +1,30 @@
-import './globals.css'
-import './index.css'
+import './globals.css';
+import './index.css';
 
 import LayoutContent from "./layoutContent";
 import { ReactNode } from 'react';
 import CookiesSection from './components/english/CookiesSection/CookiesSection';
-import { GoogleAnalytics } from '@next/third-parties/google'
-import Head from 'next/head';
+import { GoogleAnalytics } from '@next/third-parties/google';
+import { headers, cookies } from 'next/headers'; // استيراد headers أيضاً
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
   const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://eravist.vercel.app';
   const NEXT_PUBLIC_PHONE = process.env.NEXT_PUBLIC_PHONE;
+
+  // 1. محاولة الحصول على اللغة من الكوكيز أولاً
+  const cookieStore = await cookies();
+  const headerList = await headers();
+  
+  // 2. إذا لم يوجد كوكي، نأخذ اللغة من الهيدر الذي وضعه الـ Middleware (x-lang)
+  let lang = cookieStore.get("lang")?.value || headerList.get('x-lang') || 'en';
+
+  // التحقق من اللغات المدعومة
+  if (!['en', 'ar', 'fr'].includes(lang)) {
+    lang = 'en';
+  }
+
+  // تحديد اتجاه الصفحة
+  const dir = lang === 'ar' ? 'rtl' : 'ltr';
 
   const organizationSchema = {
     "@context": "https://schema.org",
@@ -29,7 +44,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   };
 
   return (
-    <html lang="en">
+    <html lang={lang} dir={dir}> 
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
@@ -38,13 +53,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="apple-touch-icon" href="/favicon-192.png" />
         <link rel="manifest" href="/manifest.json" />
         <meta name="google-site-verification" content="UW_Nd39G4YQOw4VI0AAsDvHEBWOfSm-illvobcNCo7Q" />
-      
+
         <script
           id="organization-schema"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
-
       </head>
 
       <body>

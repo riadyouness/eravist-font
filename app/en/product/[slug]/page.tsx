@@ -97,7 +97,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
         "@type": "OfferShippingDetails",
         "shippingRate": {
           "@type": "MonetaryAmount",
-          "value": "40.00",
+          "value": 40,
           "currency": "MAD"
         },
         "shippingDestination": {
@@ -129,17 +129,13 @@ export default async function ProductPage({ params }: { params: { slug: string }
         "returnFees": "https://schema.org/FreeReturn"
       }
     },
- 
-  };
-
-  if (ratingValue) {
-    productSchema.aggregateRating = {
+    aggregateRating: {
       "@type": "AggregateRating",
       ratingValue,
       reviewCount: reviews.length,
-    };
-    productSchema.review = 
-      reviews.map((r: any)  => ({
+    },
+    review:
+      reviews.map((r: any) => ({
         "@type": "Review",
         "author": {
           "@type": "Person",
@@ -149,10 +145,13 @@ export default async function ProductPage({ params }: { params: { slug: string }
         "reviewBody": getDesc(r.review_text),
         "reviewRating": {
           "@type": "Rating",
-          "ratingValue":r.stars
+          "ratingValue": r.stars,
+          "bestRating": 5
         }
       }))
   }
+
+
   const faqSchema = faqs.length > 0 ? {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -212,8 +211,8 @@ export default async function ProductPage({ params }: { params: { slug: string }
 
       <Services />
 
-      <footer className="footer-main-sm">
-        <div className="copyright-sm">
+      <footer className="footer-main-pr">
+        <div className="copyright-pr">
           <p>© All Rights Reserved | 2022 - 2025 ERAVIST STORES.</p>
         </div>
       </footer>

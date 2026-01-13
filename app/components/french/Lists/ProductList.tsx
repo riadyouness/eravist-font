@@ -98,8 +98,8 @@ const ProductList: React.FC<ProductListProps> = ({ title }) => {
                 </div>
 
                 <div className="content">
-                    <Swiper 
-                        slidesPerView={4} 
+                    <Swiper
+                        slidesPerView={4}
                         modules={[Pagination, Scrollbar, A11y]}
                         spaceBetween={0}
                         pagination={{ clickable: true }}
@@ -132,7 +132,11 @@ const ProductList: React.FC<ProductListProps> = ({ title }) => {
                                                 {product.name_fr}
                                             </Link>
                                         </h2>
-                                        <div className="subtitle">{product.color_fr} • {product.size} L</div>
+                                        <div className="subtitle">{product.color_fr}
+                                            {product.size > 0 && (
+                                               <span> • {product.size} L</span>
+                                            )}
+                                        </div>
                                         <p className="price">{product.finalPrice} <small>MAD</small> </p>
                                         {product.discount > 0 && (
                                             <p className="old">{product.price} <small>MAD</small> </p>
@@ -140,17 +144,17 @@ const ProductList: React.FC<ProductListProps> = ({ title }) => {
                                     </div>
 
                                     <div className="icons">
-                                        <button 
-                                            className="icon icon-wish" 
-                                            aria-label="Ajouter aux favoris" 
+                                        <button
+                                            className="icon icon-wish"
+                                            aria-label="Ajouter aux favoris"
                                             onClick={() => cart.addToWishlist(product.id)}
                                         >
                                             <i className="icon-dark-heart"></i>
                                         </button>
                                         {product.stock > product.sold ? (
-                                            <button 
-                                                className="icon icon-cart" 
-                                                aria-label="Ajouter au panier" 
+                                            <button
+                                                className="icon icon-cart"
+                                                aria-label="Ajouter au panier"
                                                 onClick={() => cart.addToCartlist(product.id)}
                                             >
                                                 <i className="icon-dark-shopping"></i>
