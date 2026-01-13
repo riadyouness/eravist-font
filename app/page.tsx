@@ -67,7 +67,7 @@ const Home: NextPage = () => {
       <meta name="twitter:image" content={IMAGE} />
 
       {/* Multi-language SEO (Hreflang) */}
-      <link rel="alternate" href={`${BASE_URL}/`} hrefLang="x-default" />
+      <link rel="alternate" href={`${BASE_URL}`} hrefLang="x-default" />
       <link rel="alternate" href={`${BASE_URL}/en`} hrefLang="en-MA" />
       <link rel="alternate" href={`${BASE_URL}/ar`} hrefLang="ar-MA" />
       <link rel="alternate" href={`${BASE_URL}/fr`} hrefLang="fr-MA" />
