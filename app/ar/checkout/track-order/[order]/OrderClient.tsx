@@ -149,7 +149,8 @@ export default function ContentOrder({ order: initialOrder }: OrderClientProps) 
                                         </div>
 
                                         <span className="subtotal">
-                                            {Number(item.subtotal).toFixed(2)} <small>درهم</small>
+                                            {Number(item.subtotal).toFixed(2)} 
+                                            <small title="درهم"> د.م</small>
                                         </span>
                                     </li>
                                 ))}
@@ -160,7 +161,8 @@ export default function ContentOrder({ order: initialOrder }: OrderClientProps) 
                                             <strong>توصيل مجاني</strong>
                                         </span>
                                         <span className="subtotal">
-                                            0 <small>درهم</small>
+                                            0 
+                                            <small title="درهم"> د.م</small>
                                         </span>
                                     </li>
                                 ) : (

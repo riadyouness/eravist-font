@@ -104,9 +104,15 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
   }, [reviews, product.image]);
 
 
-
+  const [isMobile, setIsMobile] = useState(false);
+  const checkMobile = () => {
+    setIsMobile(window.innerWidth > 768);
+  };
 
   useEffect(() => {
+
+
+    checkMobile();
     const actionBottom = document.getElementById('action-bottom')
     const hideAction = document.getElementById('hide-action')
 
@@ -151,23 +157,25 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
             <span className="zoom-icon" onClick={() => setDisplayZoom(true)}>
               <i className="icon-zoom"></i>
             </span>
-            <div className="album">
-              {images.map((img, i) => (
-                <div
-                  key={i}
-                  className={i === activeIndex ? "album-img active" : "album-img"}
-                  onClick={() => setActiveIndex(i)}
-                >
-                  <Image
-                    src={img}
-                    width={100}
-                    height={100}
-                    loading="lazy"
-                    alt={`${product.name_fr} ${product.color_fr} ${product.size} miniature ${i + 1}`}
-                  />
-                </div>
-              ))}
-            </div>
+            {isMobile &&
+              <div className="album">
+                {images.map((img, i) => (
+                  <div
+                    key={i}
+                    className={i === activeIndex ? "album-img active" : "album-img"}
+                    onClick={() => setActiveIndex(i)}
+                  >
+                    <Image
+                      src={img}
+                      width={100}
+                      height={100}
+                      loading="lazy"
+                      alt={`${product.name_fr} ${product.color_fr} ${product.size} miniature ${i + 1}`}
+                    />
+                  </div>
+                ))}
+              </div>
+            }
 
             <div className="thumb">
               <Image

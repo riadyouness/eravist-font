@@ -158,7 +158,7 @@ function ContentCheckout() {
                                 {products.map((item: Product) => (
                                     <li key={item.id} className="line">
                                         <div className="col-line">
-                                        <span className="name">{(item.name_ar).substring(0,40)}</span>
+                                            <span className="name">{(item.name_ar).substring(0, 40)}</span>
 
                                             {item.discount > 0 && (
                                                 <div className="discount-line">
@@ -170,7 +170,8 @@ function ContentCheckout() {
                                         </div>
 
                                         <span className="subtotal">
-                                            {Number(item.subtotal).toFixed(2)} <small>درهم</small>
+                                            {Number(item.subtotal).toFixed(2)}
+                                            <small title="درهم"> د.م</small>
                                         </span>
                                     </li>
                                 ))}
@@ -181,7 +182,8 @@ function ContentCheckout() {
                                             <strong>توصيل مجاني</strong>
                                         </span>
                                         <span className="subtotal">
-                                            0 <small>درهم</small>
+                                            0
+                                            <small title="درهم"> د.م</small>
                                         </span>
                                     </li>
                                 ) : (

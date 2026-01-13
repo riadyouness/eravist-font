@@ -136,23 +136,23 @@ const ListContent: React.FC<Props> = ({ products, titleName }) => {
                                         </h2>
 
 
-                                                                 
+
                                         <div className="subtitle">
                                             {product.color_ar}
                                             {product.size > 0 && (
                                                 <span> • {product.size} لتر</span>
                                             )}
                                         </div>
-
-                                        <p className="price">
-                                            {product.finalPrice.toFixed(2)} <small>درهم</small>
+                                        <p className="price" title={`${product.finalPrice.toFixed(2)} درهم`}>
+                                            {product.finalPrice.toFixed(2)} <small>د.م</small>
                                         </p>
 
                                         {product.discount > 0 && (
-                                            <p className="old">
-                                                {product.price.toFixed(2)} <small>درهم</small>
+                                            <p className="old" title={`${product.price.toFixed(2)} درهم`}>
+                                                {product.price.toFixed(2)} <small>د.م</small>
                                             </p>
                                         )}
+
                                     </div>
                                     <div className="icons ar">
                                         <button className="icon icon-wish" aria-label="إضافة للمفضلة" onClick={() => cart.addToWishlist(product.id)}>

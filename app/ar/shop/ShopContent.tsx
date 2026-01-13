@@ -87,7 +87,7 @@ const ShopContent = () => {
     const handleMinChange = (e: any) => setMin(Math.min(Number(e.target.value), max - 1));
     const handleMaxChange = (e: any) => setMax(Math.max(Number(e.target.value), min + 1));
 
-    const handleMaxMinChange  = () => {
+    const handleMaxMinChange = () => {
         setMinR(min)
         setMaxR(max)
     };
@@ -234,13 +234,17 @@ const ShopContent = () => {
 
                             <div className="line-prices ar">
                                 <div className="inputs">
-                                    <span>{min}</span><span className="cur">درهم</span><strong>-</strong>
-                                    <span>{max}</span><span className="cur">درهم</span>
+                                    {/* الحد الأدنى */}
+                                    <span title={`${min} درهم`}>{min}</span>
+                                    <span className="cur" title="درهم"> د.م</span>
+                                    <strong>-</strong>
+                                    {/* الحد الأعلى */}
+                                    <span title={`${max} درهم`}>{max}</span>
+                                    <span className="cur" title="درهم"> د.م</span>
                                 </div>
-                                <button className="btn-go"  onClick={handleMaxMinChange}>تأكيد!</button>
 
+                                <button className="btn-go" onClick={handleMaxMinChange}>تأكيد!</button>
                             </div>
-
 
                         </div>
                     </aside>
@@ -301,7 +305,7 @@ const ShopContent = () => {
                                                 {product.name_ar}
                                             </Link>
                                         </h2>
-                                        
+
                                         <div className="subtitle">
                                             {product.color_ar}
                                             {product.size > 0 && (
@@ -309,8 +313,13 @@ const ShopContent = () => {
                                             )}
                                         </div>
 
-                                        <p className="price">{getNewPrice(product.price, product.discount)} <small>درهم</small></p>
-                                        {product.discount > 0 && <p className="old">{product.price} <small>درهم</small></p>}
+                                        <p className="price">{getNewPrice(product.price, product.discount)}
+                                            <small title="درهم"> د.م</small>
+                                        </p>
+                                        {product.discount > 0 &&
+                                            <p className="old">{product.price}
+                                                <small title="درهم"> د.م</small>
+                                            </p>}
                                     </div>
 
                                     <div className="icons ar">

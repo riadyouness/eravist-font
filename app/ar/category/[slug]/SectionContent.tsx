@@ -130,15 +130,18 @@ const SectionContentAr = ({ initialProducts, categoryName }: Props) => {
                                                 )}
                                             </div>
 
-                                            <p className="price">
-                                                {product.finalPrice.toFixed(2)} <small>درهم</small>
+                                            <p className="price" title={`${product.finalPrice.toFixed(2)} درهم`}>
+                                                {product.finalPrice.toFixed(2)}
+                                                <small aria-label={`${product.finalPrice.toFixed(2)} درهم`}>د.م</small>
                                             </p>
 
                                             {product.discount > 0 && (
-                                                <p className="old">
-                                                    {product.price.toFixed(2)} <small>درهم</small>
+                                                <p className="old" title={`${product.price.toFixed(2)} درهم`}>
+                                                    {product.price.toFixed(2)}
+                                                    <span aria-label={`${product.price.toFixed(2)} درهم`}>د.م</span>
                                                 </p>
                                             )}
+
                                         </div>
 
                                         <div className="icons">

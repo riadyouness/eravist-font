@@ -81,8 +81,15 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
 
     setReviewsAR(Reviews_AR)
   }, [reviews, product.image]);
+  const [isMobile, setIsMobile] = useState(false);
+  const checkMobile = () => {
+    setIsMobile(window.innerWidth > 768);
+  };
 
   useEffect(() => {
+
+
+    checkMobile();
     const actionBottom = document.getElementById('action-bottom')
     const hideAction = document.getElementById('hide-action')
 
@@ -131,23 +138,26 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
             <span className="zoom-icon-ar" onClick={() => setDisplayZoom(true)}>
               <i className="icon-zoom"></i>
             </span>
-            <div className="album">
-              {images.map((img, i) => (
-                <div
-                  key={i}
-                  className={i === activeIndex ? "album-img active" : "album-img"}
-                  onClick={() => setActiveIndex(i)}
-                >
-                  <Image
-                    src={img}
-                    width={100}
-                    height={100}
-                    loading="lazy"
-                    alt={`${productName} ${productColor} miniature ${i + 1}`}
-                  />
-                </div>
-              ))}
-            </div>
+
+            {isMobile &&
+              <div className="album">
+                {images.map((img, i) => (
+                  <div
+                    key={i}
+                    className={i === activeIndex ? "album-img active" : "album-img"}
+                    onClick={() => setActiveIndex(i)}
+                  >
+                    <Image
+                      src={img}
+                      width={100}
+                      height={100}
+                      loading="lazy"
+                      alt={`${productName} ${productColor} miniature ${i + 1}`}
+                    />
+                  </div>
+                ))}
+              </div>
+            }
 
             <div className="thumb">
               <Image
@@ -198,13 +208,15 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
               </div>
 
               <div className="product-price">
-                <span className="price">
+                <span className="price" title={ getDiscountedPrice(product.price, product.discount).toFixed(2) +"درهم" }>
                   {getDiscountedPrice(product.price, product.discount).toFixed(2)}
-                  <small> درهم</small>
+                  <small > د.م</small>
                 </span>
                 <span className="old-price">
                   <span className="discount">وفر {product.discount}%</span> بدلاً من
-                  <span className="old"> {product.price} درهم</span>
+                  <span className="old" title={product.price + "درهم" }> {product.price}
+                    <span > د.م</span>
+                  </span>
                 </span>
               </div>
 
@@ -232,7 +244,7 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
                       <i className="icon-true"></i> السعة : {product.size} لتر
                     </li>
                   )}
-                  
+
                   {product.material_ar &&
                     <li>
                       <i className="icon-true"></i> المادة : {product.material_ar}

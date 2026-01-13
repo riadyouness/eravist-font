@@ -44,12 +44,13 @@
 .breadcrumb ul .title-link,
 .breadcrumb ul .link-title {
     font-size: 12px;
-    line-height: 18px;
+    line-height: 22px;
     height: 22px;
+    
     padding-right: 0.75rem;
     font-weight: 400;
     color: #555;
-    transform: translateY(3px);
+    transform: translateY(2px);
     text-transform: capitalize;
     overflow: hidden;
 }
@@ -70,7 +71,7 @@
     font-family: 'IBM Plex', sans-serif;
     padding-right: 0rem;
     padding-left: 0.75rem;
-    transform: translateY(3px);
+    transform: translateY(1px);
 }
 
 .breadcrumb ul li::after {
@@ -126,7 +127,7 @@
     grid-column: span 2;
     max-width: 360px;
     min-width: 220px;
-    min-height: 420px;
+    min-height: 450px;
     z-index: 0 !important;
     margin: 0 auto;
     height: fit-content;
@@ -147,7 +148,7 @@
     display: block;
     width: 100%;
     max-width: 420px;
-    min-height: 50px;
+    min-height: 450px;
     background-color: #0000;
     color: #fff0;
 }
@@ -266,7 +267,7 @@
     background-color: #fff;
     position: relative;
     padding: 1rem 1rem;
-    padding-bottom: 0.6rem;
+    padding-bottom: 1.2rem;
     display: flex;
     flex-direction: column;
     gap: 6px;

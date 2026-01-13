@@ -98,8 +98,8 @@ const ProductList: React.FC<ProductListProps> = ({ title }) => {
                 </div>
 
                 <div className="content ar">
-                    <Swiper 
-                        slidesPerView={4} 
+                    <Swiper
+                        slidesPerView={4}
                         modules={[Pagination, Scrollbar, A11y]}
                         spaceBetween={0}
                         pagination={{ clickable: true }}
@@ -133,16 +133,21 @@ const ProductList: React.FC<ProductListProps> = ({ title }) => {
                                             </Link>
                                         </h2>
 
-                                        
-                                        <div className="subtitle">{product.color_ar}
-                                            {product.size > 0 && (
-                                               <span> • {product.size} لتر</span>
-                                            )}
+                                        <div className="subtitle">
+                                            {product.color_ar}
+                                            {product.size > 0 && <span> • {product.size} لتر</span>}
                                         </div>
-                                        
-                                        <p className="price">{product.finalPrice} <small>درهم</small> </p>
+
+                                        {/* السعر الحالي */}
+                                        <p className="price" title={`${product.finalPrice} درهم`}>
+                                            {product.finalPrice} د.م
+                                        </p>
+
+                                        {/* السعر القديم عند وجود خصم */}
                                         {Number(product.discount) > 0 && (
-                                            <p className="old">{product.price} <small>درهم</small> </p>
+                                            <p className="old" title={`${product.price} درهم`}>
+                                                {product.price} د.م
+                                            </p>
                                         )}
                                     </div>
 

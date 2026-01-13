@@ -90,16 +90,24 @@ const ProductSimilar: React.FC<ProductListProps> = ({ products }) => {
                                         {product.name_ar}
                                     </Link>
                                 </h2>
-                                <div className="subtitle">{product.color}
-                                    {product.size > 0 && (
-                                        <span> • {product.size} لتر</span>
-                                    )}
+                                <div className="subtitle">
+                                    {product.color}
+                                    {product.size > 0 && <span> • {product.size} لتر</span>}
                                 </div>
-                                <p className="price">{product.finalPrice.toFixed(2)} <small>درهم</small> </p>
+
+                                {/* السعر الحالي */}
+                                <p className="price" title={`${product.finalPrice.toFixed(2)} درهم`}>
+                                    {product.finalPrice.toFixed(2)} د.م
+                                </p>
+
+                                {/* السعر القديم عند وجود خصم */}
                                 {product.discount > 0 && (
-                                    <p className="old">{product.price} <small>درهم</small> </p>
+                                    <p className="old" title={`${product.price} درهم`}>
+                                        {product.price} د.م
+                                    </p>
                                 )}
                             </div>
+
 
                             <div className="icons">
                                 <button

@@ -114,26 +114,37 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
 
   }, [reviews, product.image]);
 
+  const [isMobile, setIsMobile] = useState(false);
+  const checkMobile = () => {
+    setIsMobile(window.innerWidth > 768);
+  };
+  
   useEffect(() => {
-    const actionBottom = document.getElementById('action-bottom')
-    const hideAction = document.getElementById('hide-action')
+
+
+    checkMobile();
+   
+
+    const actionBottom = document.getElementById("action-bottom");
+    const hideAction = document.getElementById("hide-action");
 
     const onScroll = () => {
-      if (!actionBottom || !hideAction) return
+      if (!actionBottom || !hideAction) return;
 
-      const hideOffset = hideAction.offsetTop
-      const scrollPosition = window.scrollY + window.innerHeight
+      const hideOffset = hideAction.offsetTop;
+      const scrollPosition = window.scrollY + window.innerHeight;
 
       if (scrollPosition >= hideOffset) {
-        actionBottom.classList.add('hide')
+        actionBottom.classList.add("hide");
       } else {
-        actionBottom.classList.remove('hide')
+        actionBottom.classList.remove("hide");
       }
-    }
+    };
 
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const cart = useContext(CartContext);
 
 
@@ -164,25 +175,29 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
               onClick={() => setDisplayZoom(true)}>
               <i className="icon-zoom"></i>
             </span>
-            <div className="album">
-              {images.map((img, i) => (
-                <div
-                  key={i}
-                  className={i === activeIndex ? "album-img active" : "album-img"}
-                  onClick={() => {
-                    setActiveIndex(i);
-                  }}
-                >
-                  <Image
-                    src={img}
-                    width={100}
-                    height={100}
-                    loading="lazy"
-                    alt={`${product.name} ${product.color} ${product.size} thumbnail ${i + 1}`}
-                  />
-                </div>
-              ))}
-            </div>
+
+            {isMobile &&
+              <div className="album">
+                {images.map((img, i) => (
+                  <div
+                    key={i}
+                    className={i === activeIndex ? "album-img active" : "album-img"}
+                    onClick={() => {
+                      setActiveIndex(i);
+                    }}
+                  >
+                    <Image
+                      src={img}
+                      width={100}
+                      height={100}
+                      loading="lazy"
+                      alt={`${product.name} ${product.color} ${product.size} thumbnail ${i + 1}`}
+                    />
+                  </div>
+                ))}
+              </div>
+            }
+
 
 
             <div className="thumb">
