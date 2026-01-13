@@ -14,7 +14,7 @@ const Home: NextPage = () => {
   const description = "Discover high-quality backpacks with Eravist. Hiking, adventure, and travel gear in Morocco. Free shipping on orders from 350 Dhs.";
   
 
-  const canonical = `${BASE_URL}/en`;
+  const canonical = `${BASE_URL}`;
   const IMAGE = `${BASE_URL}/default-product.webp`;
 
   /* =======================
