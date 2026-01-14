@@ -159,18 +159,19 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
               </div>
             }
 
+
             <div className="thumb">
               <Image
                 src={images[activeIndex]}
-                width={300}
-                height={300}
+                alt={product.name}
+                fill
                 priority
                 fetchPriority="high"
                 decoding="async"
                 sizes="(max-width: 768px) 90vw, 400px"
-                alt={productName}
               />
             </div>
+
 
             <div className="spagi">
               {images.map((img, i) => (
@@ -208,13 +209,13 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
               </div>
 
               <div className="product-price">
-                <span className="price" title={ getDiscountedPrice(product.price, product.discount).toFixed(2) +"درهم" }>
+                <span className="price" title={getDiscountedPrice(product.price, product.discount).toFixed(2) + "درهم"}>
                   {getDiscountedPrice(product.price, product.discount).toFixed(2)}
                   <small > د.م</small>
                 </span>
                 <span className="old-price">
                   <span className="discount">وفر {product.discount}%</span> بدلاً من
-                  <span className="old" title={product.price + "درهم" }> {product.price}
+                  <span className="old" title={product.price + "درهم"}> {product.price}
                     <span > د.م</span>
                   </span>
                 </span>

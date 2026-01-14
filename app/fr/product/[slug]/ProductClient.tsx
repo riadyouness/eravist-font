@@ -177,18 +177,19 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
               </div>
             }
 
+
             <div className="thumb">
               <Image
                 src={images[activeIndex]}
-                width={300}
-                height={300}
+                alt={product.name}
+                fill
                 priority
                 fetchPriority="high"
                 decoding="async"
                 sizes="(max-width: 768px) 90vw, 400px"
-                alt={product.name_fr}
               />
             </div>
+
 
             <div className="spagi">
               {images.map((img, i) => (

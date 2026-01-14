@@ -1,24 +1,20 @@
 import { ImageLoader } from 'next/image';
 
 const myLoader: ImageLoader = ({ src, width, quality }) => {
-  // 1. استخراج اسم الملف فقط (مثلاً bag.jpg)
-  const segments = src.split('/');
-  const fileName = segments[segments.length - 1];
+  // 1. تنظيف الـ src: استخراج اسم الملف فقط وحذف أي فواصل (,) زائدة في النهاية
+  // هذا سيحول "image.webp," إلى "image.webp"
+  const fileName = src.split('/').pop()?.replace(/,$/, '').trim();
 
-  // 2. إعدادات التحجيم والجودة
+  // 2. إعدادات التحجيم والجودة (تأكد من الربط بفاصلة بين المعاملات فقط)
   const params = [
     `w_${width}`,
-    `q_${quality || 'auto'}`,
-    'f_auto',
-    'c_limit'
-  ];
+    `q_${quality || 'auto'}`
+  ].join(',');
 
-  // 3. رقم الإصدار الذي حصلت عليه من الرابط الناجح
-  const version = 'v1768363728';
-
-  // الرابط النهائي مع رقم الإصدار لضمان عدم حدوث 404
-  //return `https://res.cloudinary.com/dwucvko0n/image/upload/${params.join(',')}/${version}/${fileName}`;
-  return `https://res.cloudinary.com/dwucvko0n/image/upload/${params.join(',')}/${fileName}`;
+  // 3. بناء الرابط: 
+  // - تأكد من عدم وجود فاصلة زائدة بين الـ params واسم الملف
+  // - إذا كانت صورك داخل مجلد 'products' أضفها هنا
+  return `https://res.cloudinary.com/dwucvko0n/image/upload/${params}/${fileName}`;
 }
 
 export default myLoader;

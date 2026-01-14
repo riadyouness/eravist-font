@@ -209,7 +209,6 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
                 fetchPriority="high"
                 decoding="async"
                 sizes="(max-width: 768px) 90vw, 400px"
-                className="object-contain" 
               />
             </div>
 

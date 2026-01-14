@@ -4,7 +4,6 @@ import HeaderSlim from "@/app/components/english/Header/HeaderSlim";
 import Link from "next/link";
 import ProductClient from "./ProductClient";
 import Services from "@/app/components/english/Lists/Services";
-import Head from "next/head";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL!;
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL!;
@@ -12,7 +11,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL!;
 async function getProduct(slug: string) {
   //console.log(`${API_URL}/api/products/slug/${slug}`)
   const res = await fetch(`${API_URL}/api/products/slug/${slug}`, {
-    next: { revalidate: 600 }
+   // next: { revalidate: 600 }
   });
   if (!res.ok) return null;
   return res.json();
