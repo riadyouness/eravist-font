@@ -8,7 +8,7 @@ const myLoader: ImageLoader = ({ src, width, quality }) => {
   // 2. إعدادات التحجيم والجودة (تأكد من الربط بفاصلة بين المعاملات فقط)
   const params = [
     `w_${width || 'auto'}`,
-    // `q_${quality || 'auto'}`
+    `q_${quality || 'auto'}`
   ].join(',');
 
   // 3. بناء الرابط: 
