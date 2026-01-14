@@ -187,7 +187,6 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
                     }}
                   >
                     <Image
-loader={myLoader}
                       src={img}
                       width={100}
                       height={100}
@@ -204,13 +203,13 @@ loader={myLoader}
             <div className="thumb">
               <Image
                 src={images[activeIndex]}
-                width={300}
-                height={300}
+                alt={product.name}
+                fill
                 priority
                 fetchPriority="high"
                 decoding="async"
                 sizes="(max-width: 768px) 90vw, 400px"
-                alt={product.name}
+                className="object-contain" 
               />
             </div>
 
