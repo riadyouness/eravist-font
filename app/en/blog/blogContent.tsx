@@ -67,7 +67,7 @@ export default function BlogContent() {
                                         <h2 className="article-title">{post.title}</h2>
                                     </div>
                                     <div className="img">
-                                        <Image priority={i == 0}
+                                        <Image
                                             fill
                                             sizes="(max-width: 768px) 100vw, 400px"
                                             src={`${API_URL + post.image}`}

@@ -7,6 +7,7 @@ import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import { A11y, Pagination, Scrollbar } from "swiper/modules";
+import myLoader from "@/app/cloudinaryLoader";
 
 interface Collection {
   id: number;
@@ -69,7 +70,7 @@ export default function CollectionList() {
                 <article className="collection">
                   <div className="image">
                     <Link href={`/en/category/${c.slug}`}>
-                      <Image
+                      <Image 
                         src={`${API_URL}${c.image}`}
                         alt={c.name}
                         width={340}

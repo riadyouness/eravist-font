@@ -11,6 +11,7 @@ import { A11y, Autoplay, Navigation, Pagination, Scrollbar } from 'swiper/module
 import { CartContext } from '@/app/CartContext';
 import Image from 'next/image';
 import { Span } from 'next/dist/trace';
+import myLoader from '@/app/cloudinaryLoader';
 interface Product {
     id: number;
     slug: string;
@@ -119,6 +120,7 @@ const ProductList: React.FC<ProductListProps> = ({ title }) => {
 
                                         <div className="image">
                                             <Image
+                      loader={myLoader}
                                                 src={`${API_URL + product.image}`}
                                                 alt={product.name}
                                                 width={350}

@@ -8,7 +8,7 @@ import { useContext, useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 import parse from "html-react-parser";
-
+import myLoader from '@/app/cloudinaryLoader';
 const ProductSimilar = dynamic(() => import("@/app/components/english/Lists/ProductSimilar"), {
   loading: () => <div className="loading-shimmer">Loading...</div>
 });
@@ -118,12 +118,12 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
   const checkMobile = () => {
     setIsMobile(window.innerWidth > 768);
   };
-  
+
   useEffect(() => {
 
 
     checkMobile();
-   
+
 
     const actionBottom = document.getElementById("action-bottom");
     const hideAction = document.getElementById("hide-action");
@@ -187,6 +187,7 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
                     }}
                   >
                     <Image
+loader={myLoader}
                       src={img}
                       width={100}
                       height={100}
