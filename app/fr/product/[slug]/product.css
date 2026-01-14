@@ -1150,6 +1150,7 @@
     transform: scale(0.6);
   }
 
+
   .product-media {
     width: 100%;
     display: flex !important;
@@ -1160,22 +1161,19 @@
 
   .product-page .thumb {
     width: 100% !important;
-    max-width: 450px;
-    margin: 1rem auto;
-    height: 100vh;
+    height: 80vh !important;
     display: flex;
     flex-direction: column;
-    justify-content: start;
+    justify-content: center;
     align-items: center;
   }
 
   .product-page .thumb img {
-    margin-top: -5.5rem;
-    transform: scale(0.8);
-
+    position: relative;
+    width: 100% !important;
+    height: fit-content !important;
+    object-fit: cover;
   }
-
-
 
   .product-data .actions {
     grid-template-columns: 1fr 50px 50px;
