@@ -188,6 +188,7 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
                 decoding="async"
                 sizes="(max-width: 768px) 90vw, 400px"
               />
+
             </div>
 
 
@@ -401,58 +402,62 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
 
           </div>
         </main>
-      </div>
+      </div >
 
       <div id="hide-action"></div>
 
-      {product.video && (
-        <div className="box-video"
-          style={{ position: 'relative', backgroundColor: '#000', cursor: 'pointer' }}
-          onClick={() => setLoad(true)}
-        >
-          {!load && (
-            <span
-              style={{
-                position: 'absolute',
-                inset: 0,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '60px',
-                color: '#fff',
-                background: 'rgba(0,0,0,.4)'
-              }}
-            >
-              ▶
-            </span>
-          )}
+      {
+        product.video && (
+          <div className="box-video"
+            style={{ position: 'relative', backgroundColor: '#000', cursor: 'pointer' }}
+            onClick={() => setLoad(true)}
+          >
+            {!load && (
+              <span
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: '60px',
+                  color: '#fff',
+                  background: 'rgba(0,0,0,.4)'
+                }}
+              >
+                ▶
+              </span>
+            )}
 
-          {load && (
-            <iframe
-              src={`${product.video}?mute=1&playsinline=1&rel=0`}
-              title={product.name_fr}
-              allow="autoplay; encrypted-media; picture-in-picture"
-              allowFullScreen
-              style={{
-                position: 'absolute',
-                inset: 0,
-                width: '100%',
-                height: '100%',
-                border: 0
-              }}
-            />
-          )}
-        </div>
-      )}
+            {load && (
+              <iframe
+                src={`${product.video}?mute=1&playsinline=1&rel=0`}
+                title={product.name_fr}
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowFullScreen
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  width: '100%',
+                  height: '100%',
+                  border: 0
+                }}
+              />
+            )}
+          </div>
+        )
+      }
 
-      {displayZoom && (
-        <div className="zoom-modal" >
-          <button className="btn-close" onClick={() => setDisplayZoom(false)}>
-            <i className="icon-dark-plus"></i>
-          </button>
-          <ProductZoom src={images[activeIndex]} />
-        </div>
-      )}
-    </div>
+      {
+        displayZoom && (
+          <div className="zoom-modal" >
+            <button className="btn-close" onClick={() => setDisplayZoom(false)}>
+              <i className="icon-dark-plus"></i>
+            </button>
+            <ProductZoom src={images[activeIndex]} />
+          </div>
+        )
+      }
+    </div >
   );
 }
