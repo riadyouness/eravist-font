@@ -15,16 +15,16 @@ interface PostPageProps {
 
 async function getPost(slug: string) {
     console.log(`${API_URL}/api/posts/fr/slug/${slug}`);
-    const res = await fetch(`${API_URL}/api/posts/fr/slug/${slug}`, { 
+    const res = await fetch(`${API_URL}/api/posts/fr/slug/${slug}`, {
         next: { revalidate: 600 }
-      });
+    });
     if (!res.ok) return null;
     return res.json();
 }
 function getDesc(txt: any) {
-    if (typeof txt === "string") return txt.replace(/<[^>]*>/g, '').split('.')[0];
+    if (typeof txt === "string") return txt.replace(/<[^>]*>/g, '').split('.')[0] + '.';
     return '';
-  }
+}
 
 export default async function PostPage({ params }: PostPageProps) {
     const { slug } = await params;
@@ -36,9 +36,16 @@ export default async function PostPage({ params }: PostPageProps) {
 
     // SEO metadata
     const title = post.title;
-    const desc = getDesc(post.content) || "Blog Eravist - Sacs à dos et accessoires au Maroc";
+    //const desc = getDesc(post.content) || "Blog Eravist - Sacs à dos et accessoires au Maroc";
+    const desc = post.content ? getDesc(post.content) : "Blog Eravist - Sacs à dos et accessoires au Maroc";
+
     const canonical = `${BASE_URL}/fr/blog/post/${slug}`;
-    const image = post.image ? `${API_URL}${post.image}` : `${BASE_URL}/images/default-post.webp`;
+    const CLOUDINARY_ID = process.env.NEXT_PUBLIC_CLOUDINARY
+    const image1 = post.image ? `${API_URL}${post.image}` : `${BASE_URL}/images/default-post.webp`;
+    const imageName = post.image ? post.image.split('/').pop() : 'default-post.webp';
+    const image = post.image
+        ? `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/q_auto,f_auto/${imageName}`
+        : `${BASE_URL}/images/default-post.webp`; 
     const author = post.fullname ? post.fullname.split(',')[0] : "Eravist";
 
     // JSON-LD structured data
@@ -85,7 +92,7 @@ export default async function PostPage({ params }: PostPageProps) {
 
     return (
         <>
-      <head>
+            <head>
 
                 <title>{title}</title>
                 <link rel="canonical" href={canonical} />
@@ -110,7 +117,7 @@ export default async function PostPage({ params }: PostPageProps) {
                 <meta name="twitter:site" content="@EravistOfficial" />
 
                 {/* Structured Data */}
-                <script 
+                <script
                     type="application/ld+json" id="blogPostingSchema"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingSchema).replace(/</g, "\\u003c") }}
                 />
@@ -120,7 +127,7 @@ export default async function PostPage({ params }: PostPageProps) {
                 />
 
                 {/* Page content */}
-                </head>
+            </head>
 
             <HeaderSlim />
 

@@ -43,7 +43,7 @@ async function getSimilars(slug: string) {
 
 
 function getDesc(txt: any) {
-  if (typeof txt === "string") return txt.replace(/<[^>]*>/g, '').split('.')[0];
+  if (typeof txt === "string") return txt.replace(/<[^>]*>/g, '').split('.')[0]+'.';
   return '';
 }
 
@@ -58,7 +58,15 @@ export default async function ProductPage({ params }: { params: { slug: string }
   const similars = await getSimilars(slug);
 
   const canonical = `${BASE_URL}/en/product/${slug}`
-  const image = product.image ? `${API_URL}${product.image}` : `${API_URL}/images/default-product.webp`;
+
+  const image1 = product.image ? `${API_URL}${product.image}` : `${API_URL}/images/default-product.webp`;
+  const CLOUDINARY_ID = process.env.NEXT_PUBLIC_CLOUDINARY
+  const imageName = product.image ? product.image.split('/').pop() : 'default-product.webp';
+  const image = product.image
+      ? `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/q_auto,f_auto/${imageName}`
+      : `${BASE_URL}/images/default-product.webp`; 
+
+
   const product_brand = product.brand ? product.brand : 'Eravist'
   const product_sku = product.sku ? product.sku : 'Eravist'
 

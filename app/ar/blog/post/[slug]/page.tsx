@@ -20,6 +20,11 @@ async function getPost(slug: string) {
     return res.json();
 }
 
+function getDesc(txt: any) {
+    if (typeof txt === "string") return txt.replace(/<[^>]*>/g, '').split('.')[0]+'.';
+    return '';
+}
+  
 export default async function PostPage({ params }: PostPageProps) {
     const { slug } = await params;
     const post = await getPost(slug);
@@ -35,10 +40,16 @@ export default async function PostPage({ params }: PostPageProps) {
 
     // SEO metadata localized
     const title = post.title_ar || post.title;
-    const desc = post.content_ar?.replace(/<[^>]+>/g, "").slice(0, 160) || "مدونة إيرافيست - حقائب ظهر وإكسسوارات في المغرب";
-    const canonical = `${BASE_URL}/ar/blog/post/${slug}`;
-    const image = post.image ? `${API_URL}${post.image}` : `${BASE_URL}/images/default-post.webp`;
+   // const desc = post.content_ar?.replace(/<[^>]+>/g, "").slice(0, 160) || "مدونة إيرافيست - حقائب ظهر وإكسسوارات في المغرب";
+    const desc = post.content_ar ? getDesc(post.content_ar) : "مدونة إيرافيست - حقائب ظهر وإكسسوارات في المغرب";
 
+    const canonical = `${BASE_URL}/ar/blog/post/${slug}`;
+    const CLOUDINARY_ID = process.env.NEXT_PUBLIC_CLOUDINARY
+    const image1 = post.image ? `${API_URL}${post.image}` : `${BASE_URL}/images/default-post.webp`;
+    const imageName = post.image ? post.image.split('/').pop() : 'default-post.webp';
+    const image = post.image
+        ? `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/q_auto,f_auto/${imageName}`
+        : `${BASE_URL}/images/default-post.webp`;
     // JSON-LD structured data
     const blogPostingSchema = {
         "@context": "https://schema.org",

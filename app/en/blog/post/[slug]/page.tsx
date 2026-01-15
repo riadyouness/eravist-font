@@ -13,11 +13,16 @@ interface PostPageProps {
 }
 
 async function getPost(slug: string) {
-    const res = await fetch(`${API_URL}/api/posts/slug/${slug}`, { 
+    const res = await fetch(`${API_URL}/api/posts/slug/${slug}`, {
         next: { revalidate: 600 }
-      });
+    });
     if (!res.ok) return null;
     return res.json();
+}
+
+function getDesc(txt: any) {
+    if (typeof txt === "string") return txt.replace(/<[^>]*>/g, '').split('.')[0] + '.';
+    return '';
 }
 
 export default async function PostPage({ params }: PostPageProps) {
@@ -30,10 +35,17 @@ export default async function PostPage({ params }: PostPageProps) {
 
     // SEO metadata
     const title = post.title;
-    const desc =  post.content?.replace(/<[^>]+>/g, "").slice(0, 160) || "Backpack Blog Morocco";
+    // const desc =  post.content?.replace(/<[^>]+>/g, "").slice(0, 160) || "Backpack Blog Morocco";
+    const desc = post.content ? getDesc(post.content) : 'Backpack Blog Morocco';
+
     const canonical = `${BASE_URL}/en/blog/post/${slug}`;
-    const image = post.image ? `${API_URL}${post.image}` : `${BASE_URL}/images/default-post.webp`;
-    const author =post.fullname ? post.fullname.split(',')[0] : "Eravist" 
+    const CLOUDINARY_ID = process.env.NEXT_PUBLIC_CLOUDINARY
+    const image1 = post.image ? `${API_URL}${post.image}` : `${BASE_URL}/images/default-post.webp`;
+    const imageName = post.image ? post.image.split('/').pop() : 'default-post.webp';
+    const image = post.image
+        ? `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/q_auto,f_auto/${imageName}`
+        : `${BASE_URL}/images/default-post.webp`;
+    const author = post.fullname ? post.fullname.split(',')[0] : "Eravist"
 
     // JSON-LD structured data
     const blogPostingSchema = {
@@ -48,15 +60,15 @@ export default async function PostPage({ params }: PostPageProps) {
             "@type": "Organization",
             "name": "Eravist",
             "logo": {
-              "@type": "ImageObject",
-              "url": {BASE_URL}+'/logo.png'
+                "@type": "ImageObject",
+                "url": `${BASE_URL}/logo.png`
             }
         },
         datePublished: post.created_at,
         url: canonical,
-        mainEntityOfPage:{
-            "@type":"WebPage",
-            "@id":canonical
+        mainEntityOfPage: {
+            "@type": "WebPage",
+            "@id": canonical
         }
     };
 
@@ -120,7 +132,7 @@ export default async function PostPage({ params }: PostPageProps) {
                 </ul>
             </div>
 
-            <PostContent post={post} canonical={canonical}  />
+            <PostContent post={post} canonical={canonical} />
             <WhatsAppButton />
 
             <Footer />
