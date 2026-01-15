@@ -204,11 +204,13 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
               <Image
                 src={images[activeIndex]}
                 alt={product.name}
-                fill
+                width={640} // القيمة التي حددتها في sizes
+                height={640} // أو النسبة المناسبة
                 priority
                 fetchPriority="high"
                 decoding="async"
-                sizes="(max-width: 768px) 90vw, 400px"
+                className="object-contain" // للحفاظ على التناسب
+                sizes="(max-width: 768px) 90vw, 400px, 300px"
               />
             </div>
 
