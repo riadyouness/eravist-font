@@ -152,14 +152,14 @@ function Cart({ active, onClose }: CartProps) {
 
               return (
                 <div className="item" key={item.id}>
-                  <Link href={`/en/product/${item.slug}/${item.slug}`} className="item-name">
+                  <Link href={`/en/product/${item.slug}`} className="item-name">
                     {item.name
                       ? item.name.substring(0, 40) + "..."
                       : item.name
                     }
                   </Link>
 
-                  <Link href={`/en/product/${item.slug}/${item.slug}`}>
+                  <Link href={`/en/product/${item.slug}`}>
                     <span className="item-image"><img src={API_URL + item.image} alt={item.name} /></span>
                   </Link>
 
