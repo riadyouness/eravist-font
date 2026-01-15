@@ -183,7 +183,7 @@ function ContentCheckout() {
                                             {item.discount > 0 && (
                                                 <div className="discount-line">
                                                     <small className="price">
-                                                        ({item.discount + '%' + ' - ' + Number(item.price).toFixed(2)})
+                                                        ({Number(item.price).toFixed(2) + ' - ' + item.discount + '%'})
                                                     </small> × {item.quantity}
                                                 </div>
                                             )}
