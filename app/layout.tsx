@@ -6,6 +6,7 @@ import { ReactNode } from 'react';
 import CookiesSection from './components/english/CookiesSection/CookiesSection';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { headers, cookies } from 'next/headers'; // استيراد headers أيضاً
+import Script from 'next/script';
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://eravist.vercel.app';
@@ -14,7 +15,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   // 1. محاولة الحصول على اللغة من الكوكيز أولاً
   const cookieStore = await cookies();
   const headerList = await headers();
-  
+
   // 2. إذا لم يوجد كوكي، نأخذ اللغة من الهيدر الذي وضعه الـ Middleware (x-lang)
   let lang = cookieStore.get("lang")?.value || headerList.get('x-lang') || 'en';
 
@@ -44,7 +45,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   };
 
   return (
-    <html lang={lang} dir={dir}> 
+    <html lang={lang} dir={dir}>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
@@ -59,6 +60,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
+
       </head>
 
       <body>
@@ -67,6 +69,28 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           <CookiesSection />
         </LayoutContent>
         <GoogleAnalytics gaId="G-HB88NYE7N2" />
+
+        <Script
+          id="fb-pixel"
+          src="https://connect.facebook.net/en_US/fbevents.js"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+            !function(f,b,e,v,n,t,s)
+            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s)}(window, document,'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', '${process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID}');
+            fbq('track', 'PageView');
+          `,
+          }}
+        />
+
+
       </body>
     </html>
   );

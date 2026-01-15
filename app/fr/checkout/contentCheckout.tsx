@@ -131,11 +131,21 @@ function ContentCheckout() {
                             <textarea name="address" className="input" rows={3} required placeholder='Quartier, Rue, N°, Ville...' ></textarea>
                         </div>
 
-                        <div className={accept ? "term active" : 'term'} onClick={() => setAccept(!accept)}>
-                            <input type="checkbox" name="" id="accpet" checked={accept} readOnly />
-                            <label htmlFor="accpet" >Je confirme accepter les conditions du site et je m'engage à payer à la livraison.</label>
+                        <div className={`term ${accept ? "active" : ""}`} onClick={() => setAccept(!accept)}>
+                            <input
+                                type="checkbox"
+                                id="accept"
+                                checked={accept}
+                                onChange={() => { }} 
+                            />
+                            <label htmlFor="accept" onClick={(e) => e.stopPropagation()}>
+                                En continuant, j'accepte les
+                                <Link href="/en/about/terms-conditions"  className="link"> Conditions Générales </Link>
+                                et la
+                                <Link href="/fr/about/privacy-policy" className="link"> Politique de Confidentialité</Link>,
+                                et je confirme ma commande.
+                            </label>
                         </div>
-
                         <div className="actions">
                             <button type="submit" className="btn-confirm">Confirmer la commande</button>
                         </div>
@@ -184,7 +194,7 @@ function ContentCheckout() {
                                 ) : (
                                     <li className="line">
                                         <span className="name">
-                                        <strong>Frais de livraison</strong>
+                                            <strong>Frais de livraison</strong>
                                         </span>
                                         <span className="subtotal">
                                             40 <small>MAD</small>
@@ -195,12 +205,12 @@ function ContentCheckout() {
 
                             {total > 350 ?
                                 <h2 className="total">
-                                     Prix Total:<span>{Number(total).toFixed(2)} <small>MAD</small></span>
+                                    Prix Total:<span>{Number(total).toFixed(2)} <small>MAD</small></span>
                                 </h2>
                                 :
 
                                 <h2 className="total">
-                                     Prix Total:<span>{(Number(total) + 40).toFixed(2)} <small>MAD</small></span>
+                                    Prix Total:<span>{(Number(total) + 40).toFixed(2)} <small>MAD</small></span>
                                 </h2>
 
                             }
@@ -208,8 +218,8 @@ function ContentCheckout() {
                     }
                 </div>
             </div>
-       
-       
+
+
         </div>
     );
 }

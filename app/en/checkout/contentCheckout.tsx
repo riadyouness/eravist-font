@@ -141,11 +141,21 @@ function ContentCheckout() {
                             <textarea name="address" className="input" rows={3} required placeholder='Neighborhood / District, Street, N°, City...' ></textarea>
                         </div>
 
-                        <div className={accept ? "term active" : 'term'} onClick={() => setAccept(!accept)}>
-                            <input type="checkbox" name="" id="accpet" checked={accept} />
-                            <label htmlFor="accpet" >I confirm that I accept the website’s terms and agree to pay upon delivery.</label>
+                        <div className={`term ${accept ? "active" : ""}`} onClick={() => setAccept(!accept)}>
+                            <input
+                                type="checkbox"
+                                id="accept"
+                                checked={accept}
+                                readOnly 
+                            />
+                            <label htmlFor="accept" onClick={(e) => e.preventDefault()}>
+                                By proceeding, I agree to the
+                                <Link href="/en/about/terms-conditions" className="link"> Terms & Conditions </Link>
+                                and
+                                <Link href="/en/about/privacy-policy" className="link"> Privacy Policy</Link>,
+                                and I confirm my order.
+                            </label>
                         </div>
-
 
 
                         <div className="actions">

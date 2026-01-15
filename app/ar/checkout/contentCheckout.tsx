@@ -133,9 +133,23 @@ function ContentCheckout() {
                             <textarea name="address" className="input" rows={3} required placeholder='الحي، الشارع، رقم المنزل، المدينة...' ></textarea>
                         </div>
 
-                        <div className={accept ? "term active" : 'term'} onClick={() => setAccept(!accept)}>
-                            <input type="checkbox" name="" id="accpet" checked={accept} readOnly />
-                            <label htmlFor="accpet" >أؤكد موافقتي على شروط الموقع وألتزم بالدفع عند الاستلام.</label>
+
+                        <div  className={`term ${accept ? "active" : ""}`}
+                            onClick={() => setAccept(!accept)}
+                            style={{ direction: 'rtl', textAlign: 'right' }} >
+                            <input
+                                type="checkbox"
+                                id="accept"
+                                checked={accept}
+                                onChange={() => { }}
+                                style={{ marginLeft: '10px' }}/>
+                            <label htmlFor="accept" onClick={(e) => e.stopPropagation()}>
+                                بالمتابعة، أنا أوافق على
+                                <Link href="/ar/about/terms-conditions" className="link"> الشروط والأحكام </Link>
+                                و
+                                <Link href="/ar/about/privacy-policy"  className="link"> سياسة الخصوصية </Link>
+                                الخاصة بالموقع، وأؤكد طلبي.
+                            </label>
                         </div>
 
                         <div className="actions">
