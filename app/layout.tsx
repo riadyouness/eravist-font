@@ -67,16 +67,13 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
 
         <GoogleAnalytics gaId="G-HB88NYE7N2" />
 
-        {/* --- إعدادات Facebook Pixel --- */}
         
-        {/* 1. تحميل المكتبة الأساسية */}
         <Script
           id="fb-pixel-library"
           src="https://connect.facebook.net/en_US/fbevents.js"
           strategy="afterInteractive"
         />
 
-        {/* 2. كود التفعيل (Initialization) */}
         <Script
           id="fb-pixel-init"
           strategy="afterInteractive"
