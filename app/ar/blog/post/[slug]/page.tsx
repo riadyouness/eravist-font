@@ -68,6 +68,7 @@ export default async function PostPage({ params }: PostPageProps) {
             }
         },
         datePublished: post.created_at,
+        dateModified: post.updated_at,
         url: canonical,
         mainEntityOfPage: {
             "@type": "WebPage",

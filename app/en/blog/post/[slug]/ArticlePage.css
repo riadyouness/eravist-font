@@ -61,23 +61,20 @@
     width: 100%;
     height: fit-content;
     padding: 12px 5px;
+    padding-top: 14px;
     border: 0px;
     border-radius: 0px;
     border-bottom-left-radius: 6px;
     border-top-right-radius: 6px;
     font-size: 12px;
+    line-height: 12px;
     font-weight: 500;
     color: #fff;
     text-align: center;
+    opacity: 0.95;
+    background-color: #000;
 }
 
-.article-page .article-media .share-buttons .btn-facebook{
-    background: linear-gradient(to right,#0d4aa7,#0145ac,#0145ac) ;
-}
-
-.article-page .article-media .share-buttons .btn-linkedin{
-    background-color: #014569;
-}
 
 .article-page .article-media .share-buttons a:hover {
    transition: all 1s;
@@ -120,12 +117,16 @@
 
 /* Article body */
 .article-page .article-body {
-    font-size: 17px;
-    line-height: 1.7;
+    font-size: 16px;
+    line-height: 1.9;
     color: #333;
 }
 
 .article-page .article-body p {
+    font-family: system-ui,  sans-serif;
+    font-size: 16.5px;
+    line-height: 2;
+    color: #333;
     margin-bottom: 18px;
 }
 
