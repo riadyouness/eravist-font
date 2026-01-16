@@ -22,7 +22,10 @@ export default async function BlogPage() {
   const desc =
     "Read our blog for expert tips, reviews, and guides about premium backpacks in Morocco. Stay updated on the latest styles and travel-friendly backpacks.";
   const canonical = `${BASE_URL}/en/blog`;
-  const image = `${API_URL}/images/default-blog.webp`;
+  const CLOUDINARY_ID = process.env.NEXT_PUBLIC_CLOUDINARY
+  const image1 = `${API_URL}/images/default-blog.webp`;
+  const imageName =  'default-blog.webp';
+  const image =  `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/q_auto,f_auto/${imageName}`
   const author = "Eravist Editorial Team";
 
   // Structured Data: CollectionPage for Blog

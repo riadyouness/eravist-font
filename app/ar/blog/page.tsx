@@ -23,7 +23,10 @@ export default async function BlogPage() {
   const desc =
     "اكتشف مدونتنا للحصول على نصائح الخبراء، المراجعات والدلائل حول حقائب الظهر الفاخرة في المغرب. ابقَ على اطلاع بأحدث الأساليب والاتجاهات.";
   const canonical = `${BASE_URL}/ar/blog`;
-  const image = `${API_URL}/images/default-blog.webp`;
+  const CLOUDINARY_ID = process.env.NEXT_PUBLIC_CLOUDINARY
+  const image1 = `${API_URL}/images/default-blog.webp`;
+  const imageName =  'default-blog.webp';
+  const image =  `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/q_auto,f_auto/${imageName}`
   const author = "فريق تحرير إيرافيست";
 
   // Structured Data: CollectionPage for Blog

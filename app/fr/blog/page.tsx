@@ -21,7 +21,11 @@ export default async function BlogPage() {
   const desc =
     "Découvrez notre blog pour des conseils d'experts, des avis et des guides sur les sacs à dos premium au Maroc. Restez informé des derniers styles et tendances.";
   const canonical = `${BASE_URL}/fr/blog`;
-  const image = `${API_URL}/images/default-blog.webp`;
+  const CLOUDINARY_ID = process.env.NEXT_PUBLIC_CLOUDINARY
+  const image1 = `${API_URL}/images/default-blog.webp`;
+  const imageName =  'default-blog.webp';
+  const image =  `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/q_auto,f_auto/${imageName}`
+
   const author = "Équipe éditoriale Eravist";
 
   // Structured Data: CollectionPage for Blog
