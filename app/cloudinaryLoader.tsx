@@ -10,13 +10,11 @@ const myLoader: ImageLoader = ({ src, width, quality }) => {
   const params = [
     //`w_${width || 'auto'}`,
     `f_auto`,
-    `q_${quality || 'auto'}`
+    'w_auto'
   ].join(',');
 
-  // 3. بناء الرابط: 
-  // - تأكد من عدم وجود فاصلة زائدة بين الـ params واسم الملف
-  // - إذا كانت صورك داخل مجلد 'products' أضفها هنا
-  return `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/${params}/${fileName}`;
+  //return `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/${params}/${fileName}`;
+  return `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/${fileName}`;
 }
 
 export default myLoader;

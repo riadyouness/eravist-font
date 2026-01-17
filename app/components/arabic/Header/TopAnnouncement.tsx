@@ -61,7 +61,7 @@ const TopAnnouncement = () => {
         loop={announcements.length > 1}
         modules={[Autoplay]}
         autoplay={{ delay: 2500, disableOnInteraction: false }}
-        allowTouchMove={true} // دعم اللمس على الموبايل
+        allowTouchMove={true} 
         slidesPerView={1}
         className="announcement-swiper"
       >

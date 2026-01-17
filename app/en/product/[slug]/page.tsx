@@ -9,7 +9,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL!;
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL!;
 
 async function getProduct(slug: string) {
-  //console.log(`${API_URL}/api/products/slug/${slug}`)
+  console.log(`${API_URL}/api/products/slug/${slug}`)
   const res = await fetch(`${API_URL}/api/products/slug/${slug}`, {
     next: { revalidate: 600 }
   });

@@ -63,9 +63,18 @@ function Header() {
    }, []);
 
    useEffect(() => {
+   
       const handleScroll = () => {
-         setIsHActive(window.scrollY > 60);
+         
+         const currentScroll = window.scrollY;
+         if (currentScroll > 100) {
+            setIsHActive(true);
+         } else if (currentScroll < 60) { 
+            setIsHActive(false);
+         }
+
       };
+      
       window.addEventListener('scroll', handleScroll);
       handleScroll();
       return () => {
