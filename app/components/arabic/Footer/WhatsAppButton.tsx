@@ -20,7 +20,7 @@ const WhatsAppButton = () => {
             try {
                 const res = await fetch(`${API_URL}/api/blacklist/whatsapp`);
                 const data = await res.json();
-
+                console.log(data)
                 setResult(data);
             } catch (err) {
                 console.error("Error loading WhatsApp data:", err);
@@ -35,9 +35,8 @@ const WhatsAppButton = () => {
     const openWhatsApp = () => {
         if (!result) return;
 
-        const msg = encodeURIComponent(result.text_en || "");
+        const msg = encodeURIComponent(result.text_ar || "");
         const url = `https://wa.me/${result.phone}?text=${msg}`;
-
         window.open(url, "_blank");
     };
 

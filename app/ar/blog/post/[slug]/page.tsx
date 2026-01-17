@@ -39,9 +39,8 @@ export default async function PostPage({ params }: PostPageProps) {
     }
 
     // SEO metadata localized
-    const title = post.title_ar || post.title;
-   // const desc = post.content_ar?.replace(/<[^>]+>/g, "").slice(0, 160) || "مدونة إيرافيست - حقائب ظهر وإكسسوارات في المغرب";
-    const desc = post.content_ar ? getDesc(post.content_ar) : "مدونة إيرافيست - حقائب ظهر وإكسسوارات في المغرب";
+    const title = post.title || post.title;
+    const desc = post.content ? getDesc(post.content) : "مدونة إيرافيست - حقائب ظهر وإكسسوارات في المغرب";
 
     const canonical = `${BASE_URL}/ar/blog/post/${slug}`;
     const CLOUDINARY_ID = process.env.NEXT_PUBLIC_CLOUDINARY
