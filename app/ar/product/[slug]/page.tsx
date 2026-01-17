@@ -10,7 +10,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL!;
 
 async function getProduct(slug: string) {
   console.log(`${API_URL}/api/ar/products/slug/${slug}`)
-  const res = await fetch(`${API_URL}/api/ar/products/slug/${slug}`, { 
+  const res = await fetch(`${API_URL}/api/ar/products/slug/${slug}`, {
     next: { revalidate: 600 }
   });
   if (!res.ok) return null;
@@ -18,7 +18,7 @@ async function getProduct(slug: string) {
 }
 
 async function getReviews(slug: string) {
-  const res = await fetch(`${API_URL}/api/reviews/slug/${slug}`, { 
+  const res = await fetch(`${API_URL}/api/reviews/slug/${slug}`, {
     next: { revalidate: 600 }
   });
   if (!res.ok) return [];
@@ -28,7 +28,7 @@ async function getReviews(slug: string) {
 async function getFaqs(slug: string) {
   // Updated to /faqs/slug/ar/
   //console.log(`${API_URL}/api/faqs/slug/ar/${slug}`)
-  const res = await fetch(`${API_URL}/api/faqs/slug/ar/${slug}`, { 
+  const res = await fetch(`${API_URL}/api/faqs/slug/ar/${slug}`, {
     next: { revalidate: 600 }
   });
   if (!res.ok) return [];
@@ -37,7 +37,7 @@ async function getFaqs(slug: string) {
 
 async function getSimilars(slug: string) {
   // Updated to /categories/ar/
-  const res = await fetch(`${API_URL}/api/categories/ar/product/slug/${slug}`, { 
+  const res = await fetch(`${API_URL}/api/categories/ar/product/slug/${slug}`, {
     next: { revalidate: 600 }
   });
   if (!res.ok) return [];
@@ -54,7 +54,20 @@ export default async function ProductPage({ params }: { params: { slug: string }
   const product = await getProduct(slug);
 
   if (!product) {
-    return <div dir="rtl" className="container" style={{ padding: "100px 0", textAlign: "center" }}>المنتج غير موجود</div>;
+
+
+    return (
+
+      <>
+        <title>المنتج غير موجود</title>
+        <HeaderSlim />
+        <div dir="rtl" className="not-found ar" style={{ padding: "140px 0", textAlign: "center" }}>
+          <h1>المنتج غير موجود</h1>
+          <Link href="/ar/shop" className="link">المتجر</Link>
+        </div>;
+      </>
+
+    );
   }
 
   const reviews = await getReviews(slug);
@@ -67,8 +80,8 @@ export default async function ProductPage({ params }: { params: { slug: string }
   const CLOUDINARY_ID = process.env.NEXT_PUBLIC_CLOUDINARY
   const imageName = product.image ? product.image.split('/').pop() : 'default-product.webp';
   const image = product.image
-      ? `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/q_auto,f_auto/${imageName}`
-      : `${BASE_URL}/images/default-product.webp`; 
+    ? `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/q_auto,f_auto/${imageName}`
+    : `${BASE_URL}/images/default-product.webp`;
 
   const product_brand = product.brand ? product.brand : 'Eravist'
   const product_sku = product.sku ? product.sku : 'Eravist'

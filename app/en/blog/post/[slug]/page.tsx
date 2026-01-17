@@ -30,7 +30,16 @@ export default async function PostPage({ params }: PostPageProps) {
     const post = await getPost(slug);
 
     if (!post) {
-        return <div>Post not found</div>;
+
+        return (
+            <>
+                <HeaderSlim />
+                <div dir="ltr" className="not-found" style={{ padding: "140px 0", textAlign: "center" }}>
+                    <h1>Post not found</h1>
+                    <Link href="/en/blog" className="link">The Blog</Link>
+                </div>;
+            </>
+        );
     }
 
     // SEO metadata

@@ -11,7 +11,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL!;
 async function getProduct(slug: string) {
   console.log(`${API_URL}/api/fr/products/slug/${slug}`)
 
-  const res = await fetch(`${API_URL}/api/fr/products/slug/${slug}`, { 
+  const res = await fetch(`${API_URL}/api/fr/products/slug/${slug}`, {
     next: { revalidate: 600 }
   });
   if (!res.ok) return null;
@@ -19,7 +19,7 @@ async function getProduct(slug: string) {
 }
 
 async function getReviews(slug: string) {
-  const res = await fetch(`${API_URL}/api/reviews/slug/${slug}`, { 
+  const res = await fetch(`${API_URL}/api/reviews/slug/${slug}`, {
     next: { revalidate: 600 }
   });
   if (!res.ok) return [];
@@ -27,7 +27,7 @@ async function getReviews(slug: string) {
 }
 
 async function getFaqs(slug: string) {
-  const res = await fetch(`${API_URL}/api/faqs/slug/fr/${slug}`, { 
+  const res = await fetch(`${API_URL}/api/faqs/slug/fr/${slug}`, {
     next: { revalidate: 600 }
   });
   if (!res.ok) return [];
@@ -36,7 +36,7 @@ async function getFaqs(slug: string) {
 
 
 async function getSimilars(slug: string) {
-  const res = await fetch(`${API_URL}/api/categories/fr/product/slug/${slug}`, { 
+  const res = await fetch(`${API_URL}/api/categories/fr/product/slug/${slug}`, {
     next: { revalidate: 600 }
   });
   if (!res.ok) return [];
@@ -51,18 +51,31 @@ function getDesc(txt: any) {
 export default async function ProductPage({ params }: { params: { slug: string } }) {
   const { slug } = await params;
   const product = await getProduct(slug);
+  if (!product) {
+    return (
+      <>
+                <title>Produit non trouvé</title>
+
+        <HeaderSlim />
+        <div dir="ltr" className="not-found" style={{ padding: "140px 0", textAlign: "center" }}>
+          <h1>Produit non trouvé</h1>
+          <Link href="/fr/shop" className="link">la boutique</Link>
+        </div>;
+      </>
+    );
+  }
   const reviews = await getReviews(slug);
   const faqs = await getFaqs(slug);
-  
+
   const similars = await getSimilars(slug);
   const canonical = `${BASE_URL}/fr/product/${slug}`;
   const image1 = product.image ? `${API_URL}${product.image}` : `${API_URL}/images/default-product.webp`;
   const CLOUDINARY_ID = process.env.NEXT_PUBLIC_CLOUDINARY
   const imageName = product.image ? product.image.split('/').pop() : 'default-product.webp';
   const image = product.image
-      ? `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/q_auto,f_auto/${imageName}`
-      : `${BASE_URL}/images/default-product.webp`; 
-      
+    ? `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/q_auto,f_auto/${imageName}`
+    : `${BASE_URL}/images/default-product.webp`;
+
   const product_brand = product.brand ? product.brand : 'Eravist'
   const product_sku = product.sku ? product.sku : 'Eravist'
 
@@ -138,7 +151,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
       <meta property="og:image" content={image} />
       <meta property="og:type" content="product" />
       <meta property="og:url" content={canonical} />
-      
+
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={product.name_fr} />
       <meta name="twitter:description" content={cleanDesc} />
@@ -150,7 +163,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
       {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />}
 
       <HeaderSlim />
-      
+
       <div className="breadcrumb">
         <ul className="container">
           <li><Link className="link" href="/fr">Accueil</Link></li>
@@ -159,7 +172,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
         </ul>
       </div>
 
-      <ProductClient product={product} reviews={reviews} faqs={faqs} similars={similars.products}  />
+      <ProductClient product={product} reviews={reviews} faqs={faqs} similars={similars.products} />
       <Services />
 
       <footer className="footer-main-pr">

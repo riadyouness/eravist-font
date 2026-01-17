@@ -31,9 +31,19 @@ export default async function PostPage({ params }: PostPageProps) {
     const post = await getPost(slug);
 
     if (!post) {
-        return <div className="container" style={{ padding: '50px 0' }}>Article non trouvé</div>;
-    }
 
+        return (
+            <>
+                <title>L'Article non trouvé</title>
+                <HeaderSlim />
+                <div dir="rtl" className="not-found" style={{ padding: "140px 0", textAlign: "center" }}>
+                    <h1>L'Article non trouvé</h1>
+                    <Link href="/fr/blog" className="link">Le Blog</Link>
+                </div>;
+            </>
+        );
+
+    }
     // SEO metadata
     const title = post.title;
     //const desc = getDesc(post.content) || "Blog Eravist - Sacs à dos et accessoires au Maroc";
@@ -45,7 +55,7 @@ export default async function PostPage({ params }: PostPageProps) {
     const imageName = post.image ? post.image.split('/').pop() : 'default-post.webp';
     const image = post.image
         ? `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/q_auto,f_auto/${imageName}`
-        : `${BASE_URL}/images/default-post.webp`; 
+        : `${BASE_URL}/images/default-post.webp`;
     const author = post.fullname ? post.fullname.split(',')[0] : "Eravist";
 
     // JSON-LD structured data

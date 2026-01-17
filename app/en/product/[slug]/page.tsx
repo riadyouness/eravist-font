@@ -43,7 +43,7 @@ async function getSimilars(slug: string) {
 
 
 function getDesc(txt: any) {
-  if (typeof txt === "string") return txt.replace(/<[^>]*>/g, '').split('.')[0]+'.';
+  if (typeof txt === "string") return txt.replace(/<[^>]*>/g, '').split('.')[0] + '.';
   return '';
 }
 
@@ -53,6 +53,21 @@ export default async function ProductPage({ params }: { params: { slug: string }
   const { slug } = await params;
 
   const product = await getProduct(slug);
+
+  if (!product) {
+
+    return (
+      <>
+        <title>Product not found</title>
+        <HeaderSlim />
+        <div dir="ltr" className="not-found" style={{ padding: "140px 0", textAlign: "center" }}>
+          <h1>Product not found</h1>
+          <Link href="/en/shop" className="link">Back TO The Store</Link>
+        </div>;
+      </>
+    );
+  }
+
   const reviews = await getReviews(slug);
   const faqs = await getFaqs(slug);
   const similars = await getSimilars(slug);
@@ -63,8 +78,8 @@ export default async function ProductPage({ params }: { params: { slug: string }
   const CLOUDINARY_ID = process.env.NEXT_PUBLIC_CLOUDINARY
   const imageName = product.image ? product.image.split('/').pop() : 'default-product.webp';
   const image = product.image
-      ? `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/q_auto,f_auto/${imageName}`
-      : `${BASE_URL}/images/default-product.webp`; 
+    ? `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/q_auto,f_auto/${imageName}`
+    : `${BASE_URL}/images/default-product.webp`;
 
 
   const product_brand = product.brand ? product.brand : 'Eravist'

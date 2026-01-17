@@ -14,29 +14,37 @@ interface PostPageProps {
 async function getPost(slug: string) {
     console.log(`${API_URL}/api/posts/ar/slug/${slug}`)
     const res = await fetch(`${API_URL}/api/posts/ar/slug/${slug}`, {
-       // cache: "no-cache"
+        // cache: "no-cache"
+        next: { revalidate: 600 }
     });
     if (!res.ok) return null;
     return res.json();
 }
 
 function getDesc(txt: any) {
-    if (typeof txt === "string") return txt.replace(/<[^>]*>/g, '').split('.')[0]+'.';
+    if (typeof txt === "string") return txt.replace(/<[^>]*>/g, '').split('.')[0] + '.';
     return '';
 }
-  
+
 export default async function PostPage({ params }: PostPageProps) {
     const { slug } = await params;
     const post = await getPost(slug);
-    const author = post.fullname ? post.fullname.split(',')[1] : "فريق تحرير إيرافيست";
 
     if (!post) {
         return (
-            <div dir="rtl" className="container" style={{ padding: '50px 0', textAlign: 'center' }}>
-                المقال غير موجود
-            </div>
+
+            <>
+                <HeaderSlim />
+                <title>المقال غير موجود</title>
+                <div dir="rtl" className="not-found ar" style={{ padding: "140px 0", textAlign: "center" }}>
+                    <h1>المقال غير موجود</h1>
+                    <Link href="/ar/blog" className="link">المدونة</Link>
+                </div>;
+            </>
+
         );
     }
+    const author = post.fullname ? post.fullname.split(',')[1] : "فريق تحرير إيرافيست";
 
     // SEO metadata localized
     const title = post.title || post.title;
@@ -95,45 +103,45 @@ export default async function PostPage({ params }: PostPageProps) {
     return (
         <div dir="rtl">
             <>
-            
-            
-            <title>{title}</title>
-            <link rel="canonical" href={canonical} />
-            <meta name="description" content={desc} />
-            {Object.entries(alternatives).map(([lang, url]) => (
-                <link key={lang} rel="alternate" hrefLang={lang} href={url} />
-            ))}
 
-            {/* Open Graph */}
-            <meta property="og:title" content={title} />
-            <meta property="og:description" content={desc} />
-            <meta property="og:image" content={image} />
-            <meta property="og:type" content="article" />
-            <meta property="og:url" content={canonical} />
-            <meta property="og:locale" content="ar_MA" />
 
-            {/* Twitter */}
-            <meta name="twitter:card" content="summary_large_image" />
-            <meta name="twitter:title" content={title} />
-            <meta name="twitter:description" content={desc} />
-            <meta name="twitter:image" content={image} />
-            <meta name="twitter:site" content="@EravistOfficial" />
+                <title>{title}</title>
+                <link rel="canonical" href={canonical} />
+                <meta name="description" content={desc} />
+                {Object.entries(alternatives).map(([lang, url]) => (
+                    <link key={lang} rel="alternate" hrefLang={lang} href={url} />
+                ))}
 
-            {/* Structured Data */}
-            <script
-                type="application/ld+json" id="blogPostingSchema"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingSchema).replace(/</g, "\\u003c") }}
-            />
-            <script
-                type="application/ld+json" id="breadcrumbSchema"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }}
-            />
+                {/* Open Graph */}
+                <meta property="og:title" content={title} />
+                <meta property="og:description" content={desc} />
+                <meta property="og:image" content={image} />
+                <meta property="og:type" content="article" />
+                <meta property="og:url" content={canonical} />
+                <meta property="og:locale" content="ar_MA" />
 
-            {/* Page content */} 
-            
-            
-            
-            
+                {/* Twitter */}
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" content={title} />
+                <meta name="twitter:description" content={desc} />
+                <meta name="twitter:image" content={image} />
+                <meta name="twitter:site" content="@EravistOfficial" />
+
+                {/* Structured Data */}
+                <script
+                    type="application/ld+json" id="blogPostingSchema"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingSchema).replace(/</g, "\\u003c") }}
+                />
+                <script
+                    type="application/ld+json" id="breadcrumbSchema"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }}
+                />
+
+                {/* Page content */}
+
+
+
+
             </>
 
             <HeaderSlim />

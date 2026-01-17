@@ -46,7 +46,7 @@
     font-size: 12px;
     line-height: 22px;
     height: 22px;
-    
+
     padding-right: 0.75rem;
     font-weight: 400;
     color: #555;
@@ -820,3 +820,64 @@
 
 }
 
+
+
+.not-found {
+    padding: 140px 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5vh;
+}
+
+.not-found h1 {
+    color: #000;
+    font-size: 3vw;
+    line-height: 24px;
+    font-weight: 300;
+    cursor: pointer;
+    transition: all 1s;
+    padding-top: 10vh;
+}
+
+.not-found.ar h1 {
+    font-family: 'Cairo', sans-serif !important;
+    padding-bottom: 2rem;
+}
+
+.not-found .link {
+    padding: 0.8rem 2rem;
+    padding-top: 0.85rem;
+    background-color: #000;
+    color: #fff;
+    font-size: 13px;
+    line-height: 13px;
+    color: #fff;
+    cursor: pointer;
+    transition: all 1s;
+    text-transform: uppercase;
+}
+.not-found.ar .link {
+    padding: 1rem 3rem;
+    padding-top: 1.05rem;
+    background-color: #000;
+    color: #fff;
+    font-size: 15px;
+    line-height: 15px;
+    color: #fff;
+    cursor: pointer;
+    transition: all 1s;
+    text-transform: uppercase;
+}
+
+
+.not-found .link:hover {
+    background-color: #000d;
+}
+@media (max-width:790px) {
+    .not-found h1 {
+        color: #000;
+        font-size: 34px;
+    }
+}
