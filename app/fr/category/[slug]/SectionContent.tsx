@@ -6,7 +6,6 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import { CartContext } from "@/app/CartContext";
 
-// Lazy load SortByDropdown pour réduire le TBT
 const SortByDropdown = dynamic(() => import('@/app/components/french/Filter/SortByDropdown'), { ssr: false });
 
 interface Product {
@@ -55,9 +54,6 @@ const SectionContent = ({ initialProducts, categoryName }: Props) => {
 
     const totalItems = productsWithPrice.length;
 
-    // ===============================
-    // Tri
-    // ===============================
     const sortedProducts = useMemo(() => {
         const sorted = [...productsWithPrice];
         if (sortOption === "az") sorted.sort((a, b) => a.name.localeCompare(b.name));
