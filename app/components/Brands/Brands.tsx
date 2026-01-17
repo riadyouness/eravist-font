@@ -19,11 +19,11 @@ export default function BrandsSection() {
               <path fill="#aaa4" d="M38,-24.4C45.4,-9.1,45,8.4,37.4,27.1C29.8,45.8,14.9,65.8,-3.8,68C-22.5,70.2,-45.1,54.6,-52.5,36C-59.8,17.5,-52.1,-4,-40.8,-21.6C-29.5,-39.1,-14.8,-52.6,0.3,-52.7C15.3,-52.8,30.6,-39.7,38,-24.4Z" transform="translate(100 100)" />
             </svg>
 
-            <Image
+            <img
               src={brand.src}
               alt={brand.name}
-              width={120}
-              height={80}
+              width={84}
+              height={84}
               loading="lazy"
             />
           </div>
