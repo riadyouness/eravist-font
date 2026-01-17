@@ -84,7 +84,7 @@ function HeaderSlim() {
               <Link className="link" href="/ar/shop/arrivals" data-discover="true">الأحدث</Link>
               <Link className="link" href="/ar#collection" data-discover="true">الأقسام</Link>
               <Link className="link" href="/ar/blog" data-discover="true">المقالات</Link>
-              <Link className="link" href="/ar/shop/premium" data-discover="true">العالي الجودة</Link>
+              <Link className="link" href="/ar/shop/premium" data-discover="true">عالي الجودة</Link>
               <Link className="discounts" href="/ar/shop/discounts" data-discover="true">تخفيضات</Link>
             </nav>
 
@@ -136,7 +136,7 @@ function HeaderSlim() {
             <Link className="link" href="/ar/shop/arrivals" data-discover="true">الأحدث</Link>
             <Link className="link" href="/ar#collection" data-discover="true">الأقسام</Link>
             <Link className="link" href="/ar/blog" data-discover="true">المقالات</Link>
-            <Link className="link" href="/ar/shop/premium" data-discover="true">العالي الجودة</Link>
+            <Link className="link" href="/ar/shop/premium" data-discover="true">عالي الجودة</Link>
             <Link className="discounts" href="/ar/shop/discounts" data-discover="true">تخفيضات</Link>
           </nav>
         </div>
