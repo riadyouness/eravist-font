@@ -26,5 +26,67 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8
 
     },
+    {
+        url: `${baseUrl}/en/blog`,
+        lastModified: new Date(),
+        changeFrequency: 'daily',
+        priority: 0.9
+   
+    },
+    {
+        url: `${baseUrl}/en/shop/arrivals`,
+        lastModified: new Date(),
+        changeFrequency: 'daily',
+        priority: 0.9
+   
+    },
+    {
+        url: `${baseUrl}/en/shop/premium`,
+        lastModified: new Date(),
+        changeFrequency: 'daily',
+        priority: 0.9
+   
+    },
+    {
+        url: `${baseUrl}/en/shop/discounts`,
+        lastModified: new Date(),
+        changeFrequency: 'daily',
+        priority: 0.9
+   
+    },
+    {
+        url: `${baseUrl}/en/shop/best-sellers`,
+        lastModified: new Date(),
+        changeFrequency: 'daily',
+        priority: 0.9
+   
+    },
+    {
+        url: `${baseUrl}/en/category/sport_backpack`,
+        lastModified: new Date(),
+        changeFrequency: 'daily',
+        priority: 0.9
+    },
+    {
+        url: `${baseUrl}/en/category/laptop_backpack`,
+        lastModified: new Date(),
+        changeFrequency: 'daily',
+        priority: 0.9
+   
+    },
+    {
+        url: `${baseUrl}/en/category/school_backpack`,
+        lastModified: new Date(),
+        changeFrequency: 'daily',
+        priority: 0.9
+   
+    },
+    {
+        url: `${baseUrl}/en/category/accessories`,
+        lastModified: new Date(),
+        changeFrequency: 'daily',
+        priority: 0.9
+   
+    },
   ]
 }
