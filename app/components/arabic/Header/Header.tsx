@@ -43,7 +43,6 @@ function Header() {
          ? [...data.slice(0, 3), data[data.length - 1]]
          : [];
 
-      // الترجمة البرمجية البسيطة للفئات إذا لزم الأمر أو الاحتفاظ بالأسماء
       firstThreeAndLast.forEach((c: any) => {
          c.name_ar = c.name_ar.replace("ظهر", "").trim();
       });
