@@ -21,7 +21,7 @@ interface Collection {
 export default function CollectionList() {
   const API_URL = process.env.NEXT_PUBLIC_API_URL!;
   const [collections, setCollections] = useState<Collection[]>([]);
-  
+
   useEffect(() => {
     fetch(`${API_URL}/api/categories/product/fr`)
       .then((res) => res.json())
@@ -38,7 +38,7 @@ export default function CollectionList() {
               ? item.image.replace(/\\/g, "/")
               : null,
           }));
-  
+
         setCollections(formatted);
         console.log(data)
 
@@ -76,11 +76,12 @@ export default function CollectionList() {
                       <Image
                         src={`${API_URL}${c.image}`}
                         alt={c.name_fr}
-                        width={340}
-                        height={400}
+                        width={440}
+                        height={440}
+                        className="img"
+                        style={{ width: 'auto', height: '400px' }}
                         sizes="(max-width: 768px) 90vw, (max-width: 1200px) 50vw, 400px"
                         loading="lazy"
-                        style={{ objectFit: "cover" }}
                       />
                     </Link>
                   </div>
