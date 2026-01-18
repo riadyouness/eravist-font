@@ -164,8 +164,6 @@ function Footer() {
               {t.contactItems.map((item, i) => (
                 <li key={i}>{item.label}: {item.value}</li>
               ))}
-
-
             </ul>
           </div>
         </div>

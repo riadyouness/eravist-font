@@ -11,7 +11,6 @@ import FacebookPixel from './FacebookPixel'; // استيراد المكون ال
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://eravist.vercel.app';
   const NEXT_PUBLIC_PHONE = process.env.NEXT_PUBLIC_PHONE;
-  const PIXEL_ID = process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID;
 
   const cookieStore = await cookies();
   const headerList = await headers();
@@ -55,15 +54,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
 
         <GoogleAnalytics gaId="G-HB88NYE7N2" />
         
-        {/* إضافة المكون هنا ليعمل الـ useEffect عند كل تغيير مسار */}
-        <FacebookPixel />
 
-        <noscript>
-          <img
-            height="1" width="1" style={{ display: 'none' }}
-            src={`https://www.facebook.com/tr?id=${PIXEL_ID}&ev=PageView&noscript=1`}
-          />
-        </noscript>
       </body>
     </html>
   );

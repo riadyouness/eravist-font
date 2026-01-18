@@ -26,8 +26,7 @@ function ScrollToTop() {
     if (pathname) {
       window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
     }
-  }, [pathname]); // تم إصلاح الأقواس هنا
-
+  }, [pathname]); 
   return null;
 }
 

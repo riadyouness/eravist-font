@@ -7,6 +7,7 @@ import Script from "next/script";
 export default function FacebookPixel() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const PIXEL_ID = process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID;
 
   useEffect(() => {
     // هذا الجزء هو الذي يعوض الـ Reload ويخبر فيسبوك أن الصفحة تغيرت
@@ -17,13 +18,13 @@ export default function FacebookPixel() {
 
   return (
     <>
-      {/* تحميل المكتبة */}
+
       <Script
         id="fb-pixel-library"
         src="https://connect.facebook.net/en_US/fbevents.js"
         strategy="afterInteractive"
       />
-      {/* كود التفعيل الأساسي */}
+
       <Script
         id="fb-pixel-init"
         strategy="afterInteractive"
@@ -42,6 +43,16 @@ export default function FacebookPixel() {
           `,
         }}
       />
+
+
+      <noscript>
+        <img
+          height="1" width="1" style={{ display: 'none' }}
+          src={`https://www.facebook.com/tr?id=${PIXEL_ID}&ev=PageView&noscript=1`}
+        />
+      </noscript>
+
+
     </>
   );
 }
