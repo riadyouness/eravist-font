@@ -44,6 +44,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
+        <link rel="icon" href="/favicon.ico" type="image/x-icon"></link>
+        <link rel="apple-touch-icon" href="/logo192.png"></link>
       </head>
 
       <body>
@@ -53,7 +55,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         </LayoutContent>
 
         <GoogleAnalytics gaId="G-HB88NYE7N2" />
-        
+
 
       </body>
     </html>
