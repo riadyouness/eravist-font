@@ -1,4 +1,7 @@
+import "./globals.css";
+import "./index.css";
 import "./hero.css";
+
 import type { NextPage } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -6,13 +9,17 @@ import Script from "next/script";
 import Header from "@/app/components/english/Header/Header";
 import HomeClient from "./homeClient";
 import WhatsAppButton from "@/app/components/english/Footer/WhatsAppButton";
+import LayoutContent from "./components/layoutContent";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 const Home: NextPage = () => {
   const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
+  const NEXT_PUBLIC_PHONE = process.env.NEXT_PUBLIC_PHONE;
+  const GOOGLE_ANALYTIC_ID = process.env.NEXT_PUBLIC_GOOGLE_ANALYTIC_ID + '';
 
   const title = "Eravist | Beyond Premium Travel Backpacks & Adventure Gear in Morocco";
   const description = "Discover high-quality backpacks with Eravist. Hiking, adventure, and travel gear in Morocco. Free shipping on orders from 350 Dhs.";
-  
+
 
   const canonical = `${BASE_URL}`;
   const IMAGE = `${BASE_URL}/default-product.webp`;
@@ -43,96 +50,131 @@ const Home: NextPage = () => {
     ],
   };
 
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Eravist – Premium Backpacks & Travel Gear",
+    "url": BASE_URL,
+    "logo": `${BASE_URL}/logo.svg`,
+    "sameAs": [
+      "https://twitter.com/EravistOfficial",
+      "https://www.facebook.com/EravistOfficial",
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": NEXT_PUBLIC_PHONE,
+      "contactType": "Customer Support"
+    }
+  };
+
   return (
-    <>
-      {/* =======================
+    <html lang='en' dir='ltr'>
+      <head>
+        <script
+          id="organization-schema"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+        <link rel="icon" href="/favicon.ico" type="image/x-icon"></link>
+        <link rel="apple-touch-icon" href="/logo192.png"></link>
+      </head>
+
+      <body>
+        <LayoutContent>
+
+          {/* =======================
            SEO & Meta Tags
       ======================= */}
-      <title>{title}</title>
-      <meta name="description" content={description} />
-      
-      {/* إضافة وسم الـ Canonical المفتقد */}
-      <link rel="canonical" href={canonical} />
+          <title>{title}</title>
+          <meta name="description" content={description} />
 
-      {/* Social Media (OG & Twitter) */}
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
-      <meta property="og:image" content={IMAGE} />
-      <meta property="og:type" content="website" />
-      <meta property="og:url" content={canonical} />
+          {/* إضافة وسم الـ Canonical المفتقد */}
+          <link rel="canonical" href={canonical} />
 
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={IMAGE} />
+          {/* Social Media (OG & Twitter) */}
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:image" content={IMAGE} />
+          <meta property="og:type" content="website" />
+          <meta property="og:url" content={canonical} />
 
-      {/* Multi-language SEO (Hreflang) */}
-      <link rel="alternate" href={`${BASE_URL}`} hrefLang="x-default" />
-      <link rel="alternate" href={`${BASE_URL}/en`} hrefLang="en-MA" />
-      <link rel="alternate" href={`${BASE_URL}/ar`} hrefLang="ar-MA" />
-      <link rel="alternate" href={`${BASE_URL}/fr`} hrefLang="fr-MA" />
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:title" content={title} />
+          <meta name="twitter:description" content={description} />
+          <meta name="twitter:image" content={IMAGE} />
 
-      {/* =======================
+          {/* Multi-language SEO (Hreflang) */}
+          <link rel="alternate" href={`${BASE_URL}`} hrefLang="x-default" />
+          <link rel="alternate" href={`${BASE_URL}/en`} hrefLang="en-MA" />
+          <link rel="alternate" href={`${BASE_URL}/ar`} hrefLang="ar-MA" />
+          <link rel="alternate" href={`${BASE_URL}/fr`} hrefLang="fr-MA" />
+
+          {/* =======================
            Schemas
       ======================= */}
-      <Script
-        id="website-schema"
-        type="application/ld+json"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-      />
-      <Script
-        id="collections-schema"
-        type="application/ld+json"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionsSchema) }}
-      />
+          <Script
+            id="website-schema"
+            type="application/ld+json"
+            strategy="afterInteractive"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+          />
+          <Script
+            id="collections-schema"
+            type="application/ld+json"
+            strategy="afterInteractive"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionsSchema) }}
+          />
 
-      {/* =======================
+          {/* =======================
            Content
       ======================= */}
-      <Header />
+          <Header />
 
-      <div className="hero en" id="hero">
-        <div className="img-hero">
-          <Image
-            src="/hero-01.webp"
-            alt="Eravist Premium Backpacks Collection Morocco" // تحسين الـ Alt Text
-            priority
-            width={1080}
-            height={1920}
-            fetchPriority="high"
-            sizes="100vw"
-            className="img"
-          />
-        </div>
-        <div className="content-hero">
-          <div className="container">
-            <div className="items">
-              <div className="item en">
-                <div className="home-title">
-                  <h1 className="strong">Eravist Premium Backpacks</h1>
-                  <h2 className="subtitle">Best Travel Gear in Morocco</h2>
-                  <p className="subtitle">Carry Everything — Move Freely</p>
-                </div>
+          <div className="hero en" id="hero">
+            <div className="img-hero">
+              <Image
+                src="/hero-01.webp"
+                alt="Eravist Premium Backpacks Collection Morocco" // تحسين الـ Alt Text
+                priority
+                width={1080}
+                height={1920}
+                fetchPriority="high"
+                sizes="100vw"
+                className="img"
+              />
+            </div>
+            <div className="content-hero">
+              <div className="container">
+                <div className="items">
+                  <div className="item en">
+                    <div className="home-title">
+                      <h1 className="strong">Eravist Premium Backpacks</h1>
+                      <h2 className="subtitle">Best Travel Gear in Morocco</h2>
+                      <p className="subtitle">Carry Everything — Move Freely</p>
+                    </div>
 
-                <div className="buttons">
-                  <Link className="btn btn-ghost" href="/en/shop">
-                    Shop Backpack
-                  </Link>
-                  <Link className="btn btn-shop" href="/en/shop/best-sellers">
-                    Best Sellers
-                  </Link>
+                    <div className="buttons">
+                      <Link className="btn btn-ghost" href="/en/shop">
+                        Shop Backpack
+                      </Link>
+                      <Link className="btn btn-shop" href="/en/shop/best-sellers">
+                        Best Sellers
+                      </Link>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      <HomeClient />
-      <WhatsAppButton />
-    </>
+          <HomeClient />
+          <WhatsAppButton />
+        </LayoutContent>
+        <GoogleAnalytics gaId={GOOGLE_ANALYTIC_ID} />
+
+      </body>
+    </html>
+
   );
 };
 

@@ -1,6 +1,6 @@
 'use client'
 import { ReactNode, useEffect } from "react";
-import { CartProvider } from "./CartContext";
+import { CartProvider } from "../CartContext";
 import { usePathname } from "next/navigation";
 
 function ScrollToTop() {
