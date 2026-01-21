@@ -99,9 +99,9 @@ const SectionContentAr = ({ initialProducts, categoryName }: Props) => {
 
                     <div className="products-items products-items-4">
                         {visibleProducts.map((product, i) => (
-                            <>
+                            <div className="product-box" key={product.id}>
                                 {product.image &&
-                                    <div key={product.id} className="product-box">
+                                    <>
                                         <Link href={`/ar/product/${product.slug}`}>
                                             <div className="image">
                                                 <Image
@@ -171,9 +171,9 @@ const SectionContentAr = ({ initialProducts, categoryName }: Props) => {
                                         ) : (
                                             <div className="sold ar">نفذت الكمية</div>
                                         )}
-                                    </div>
+                                    </>
                                 }
-                            </>
+                            </div>
 
                         ))}
 

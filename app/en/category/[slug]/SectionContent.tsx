@@ -99,9 +99,9 @@ const SectionContent = ({ initialProducts, categoryName }: Props) => {
 
                     <div className="products-items products-items-4">
                         {visibleProducts.map((product, i) => (
-                            <>
-                                {product.image &&
-                                    <div key={product.id} className="product-box">
+                            <div className="product-box" key={product.id}>
+                            {product.image &&
+                                    <>
                                         <Link href={`/en/product/${product.slug}`}>
                                             <div className="image">
                                                 <Image
@@ -166,9 +166,9 @@ const SectionContent = ({ initialProducts, categoryName }: Props) => {
                                             <span ></span>
                                             : <div className="sold">out of stock</div>
                                         }
-                                    </div>
+                                    </>
                                 }
-                            </>
+                            </div>
 
                         ))}
 

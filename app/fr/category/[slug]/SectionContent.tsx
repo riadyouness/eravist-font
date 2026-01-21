@@ -95,9 +95,9 @@ const SectionContent = ({ initialProducts, categoryName }: Props) => {
 
                     <div className="products-items products-items-4">
                         {visibleProducts.map((product, i) => (
-                            <>
-                                {product.image &&
-                                    <div key={product.id} className="product-box">
+                            <div className="product-box" key={product.id}>
+                            {product.image &&
+                                    <>
                                         <Link href={`/fr/product/${product.slug}`}>
                                             <div className="image">
                                                 <Image
@@ -137,7 +137,6 @@ const SectionContent = ({ initialProducts, categoryName }: Props) => {
                                             )}
                                         </div>
 
-
                                         <div className="icons">
                                             <button
                                                 className="icon icon-wish"
@@ -167,9 +166,9 @@ const SectionContent = ({ initialProducts, categoryName }: Props) => {
                                         ) : (
                                             <div className="sold fr">rupture de stock</div>
                                         )}
-                                    </div>
+                                    </>
                                 }
-                            </>
+                            </div>
                         ))}
 
                         {Array.from({ length: Math.max(0, 6 - visibleProducts.length) }).map((_, i) => (

@@ -8,7 +8,7 @@ import WhatsAppButton from '@/app/components/arabic/Footer/WhatsAppButton';
 
 async function getCategory(slug: string) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  // Appel à l'API arabe
+console.log( `${API_URL}/api/categories/ar/slug/${slug}`)
   const res = await fetch(
     `${API_URL}/api/categories/ar/slug/${slug}`
   );
