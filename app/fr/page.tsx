@@ -45,6 +45,7 @@ const Home: NextPage = () => {
       },
     })),
   };
+  
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
