@@ -10,7 +10,7 @@ import WhatsAppButton from "@/app/components/english/Footer/WhatsAppButton";
 const Home: NextPage = () => {
   const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
-  const title = "Eravist | Beyond Premium Travel Backpacks & Adventure Gear in Morocco";
+  const title = "Eravist | Adventure Gear, Travel Backpacks in Morocco";
   const description = "Discover high-quality backpacks with Eravist. Hiking, adventure, and travel gear in Morocco. Free shipping on orders from 350 Dhs.";
   
   const canonical = `${BASE_URL}/en`;

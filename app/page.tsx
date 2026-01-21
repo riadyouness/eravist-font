@@ -17,7 +17,7 @@ const Home: NextPage = () => {
   const NEXT_PUBLIC_PHONE = process.env.NEXT_PUBLIC_PHONE;
   const GOOGLE_ANALYTIC_ID = process.env.NEXT_PUBLIC_GOOGLE_ANALYTIC_ID + '';
 
-  const title = "Eravist | Beyond Premium Travel Backpacks & Adventure Gear in Morocco";
+  const title = "Eravist | Adventure Gear, Travel Backpacks in Morocco";
   const description = "Discover high-quality backpacks with Eravist. Hiking, adventure, and travel gear in Morocco. Free shipping on orders from 350 Dhs.";
 
 
@@ -77,6 +77,8 @@ const Home: NextPage = () => {
         />
         <link rel="icon" href="/favicon.ico" type="image/x-icon"></link>
         <link rel="apple-touch-icon" href="/logo192.png"></link>
+        <meta name="robots" content="index, follow" />
+        <meta name="theme-color" content="#000" />
       </head>
 
       <body>

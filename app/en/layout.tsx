@@ -39,6 +39,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         />
         <link rel="icon" href="/favicon.ico" type="image/x-icon"></link>
         <link rel="apple-touch-icon" href="/logo192.png"></link>
+        <meta name="robots" content="index, follow" />
+        <meta name="theme-color" content="#000" />
+
       </head>
 
       <body>

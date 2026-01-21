@@ -10,7 +10,7 @@ import WhatsAppButton from "@/app/components/french/Footer/WhatsAppButton";
 const Home: NextPage = () => {
   const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
-  const title = "Eravist | Sacs à Dos de Voyage Premium et Équipement d'Aventure au Maroc";
+  const title = "Sacs à dos de voyage & équipement outdoor au Maroc";
   const description = "Découvrez des sacs à dos de haute qualité, du matériel de voyage et de l'équipement d'aventure au Maroc. Livraison gratuite dès 350 Dhs.";
   const canonical = `${BASE_URL}/fr`;
   const IMAGE = `${BASE_URL}/default-product.webp`;

@@ -4,11 +4,11 @@ import './../index.css';
 import LayoutContent from "@/app/components/layoutContent";
 import { ReactNode } from 'react';
 import { GoogleAnalytics } from '@next/third-parties/google';
-import FacebookPixel from '@/app/components/FacebookPixel'; 
+import FacebookPixel from '@/app/components/FacebookPixel';
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://eravist.vercel.app';
   const NEXT_PUBLIC_PHONE = process.env.NEXT_PUBLIC_PHONE;
-  const GOOGLE_ANALYTIC_ID = process.env.NEXT_PUBLIC_GOOGLE_ANALYTIC_ID+'';
+  const GOOGLE_ANALYTIC_ID = process.env.NEXT_PUBLIC_GOOGLE_ANALYTIC_ID + '';
 
 
   const organizationSchema = {
@@ -38,6 +38,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         />
         <link rel="icon" href="/favicon.ico" type="image/x-icon"></link>
         <link rel="apple-touch-icon" href="/logo192.png"></link>
+        <meta name="robots" content="index, follow" />
+        <meta name="theme-color" content="#000" />
       </head>
 
       <body>
