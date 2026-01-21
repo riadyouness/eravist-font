@@ -15,10 +15,35 @@ const Home: NextPage = () => {
   
   const canonical = `${BASE_URL}/en`;
   const IMAGE = `${BASE_URL}/default-product.webp`;
-
+  const faqData = [
+    {
+      "question": "What are the best men's backpack brands for hiking?",
+      "answer": "A wide range of men's hiking backpacks is available, known for durability and weight distribution, including: Osprey, Gregory, The North Face, Columbia, Salomon, and Jack Wolfskin."
+    },
+    {
+      "question": "What are the best travel backpack brands for men?",
+      "answer": "For style and functionality, the top global brands for travel backpacks include: Tumi, Samsonite, Herschel, Nike (performance line), Pacsafe (for security), and Thule."
+    },
+    {
+      "question": "Which is better for hiking: Ripstop Nylon or Polyester?",
+      "answer": "It depends on your needs; Ripstop Nylon is ideal for hiking as it is lighter and more resistant to tears and water, while Polyester is a cost-effective option for daily use and urban travel."
+    }
+  ];
   /* =======================
       Schema
   ======================= */
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqData.map((faq) => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer,
+      },
+    })),
+  };
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -86,6 +111,15 @@ const Home: NextPage = () => {
         strategy="afterInteractive"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionsSchema) }}
       />
+
+<Script
+        id="faq-schema"
+        type="application/ld+json"
+        strategy="afterInteractive"
+
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+
 
       {/* =======================
            Content

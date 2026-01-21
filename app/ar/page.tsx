@@ -17,9 +17,38 @@ const Home: NextPage = () => {
   const canonical = `${BASE_URL}/ar`;
   const IMAGE = `${BASE_URL}/default-product.webp`;
 
+  const faqData = [
+    {
+      "question": "ما هي أفضل ماركات حقائب الظهر للرجال للمشي لمسافات طويلة (Hiking)؟",
+      "answer": "تتوفر تشكيلة واسعة من حقائب الظهر الرجالية المخصصة للمغامرات والهايكنج مثل أوسبري (Osprey)، جريجوري (Gregory)، ذا نورث فيس (The North Face)، كولومبيا (Columbia)، سالمون (Salomon)، وجاك وولف سكين (Jack Wolfskin)."
+    },
+    {
+      "question": "ما هي أفضل ماركات حقائب الظهر للسفر للرجال؟",
+      "answer": "إذا كنت تبحث عن حقائب ظهر تجمع بين الأناقة والعملية لتناسب رحلات السفر تشمل أفضل الماركات: تومي (Tumi)، سامسونايت (Samsonite)، هيرشل (Herschel)، نايك (Nike)، باك سيف (Pacsafe)، وثولي (Thule)."
+    },
+    {
+      "question": "أيهما أفضل لحقائب الهايكنج: النايلون المعالج أم البوليستر؟",
+      "answer": "يعتمد الاختيار على نوع الرحلة؛ فحقائب 'النايلون المعالج' (Ripstop Nylon) هي الأفضل للمشي لمسافات طويلة لكونها أخف وزناً وأكثر مقاومة للتمزق والماء، بينما البوليستر يعد خياراً اقتصادياً جيداً للسفر العادي والاستخدام اليومي."
+    }
+  ];
+
   /* =======================
       Schema
   ======================= */
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqData.map((faq) => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer,
+      },
+    })),
+  };
+
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -85,6 +114,14 @@ const Home: NextPage = () => {
         type="application/ld+json"
         strategy="afterInteractive"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionsSchema) }}
+      />
+
+      <Script
+        id="faq-schema"
+        type="application/ld+json"
+        strategy="afterInteractive"
+
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
       {/* =======================

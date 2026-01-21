@@ -23,10 +23,36 @@ const Home: NextPage = () => {
 
   const canonical = `${BASE_URL}`;
   const IMAGE = `${BASE_URL}/default-product.webp`;
-
+  const faqData = [
+    {
+      "question": "What are the best men's backpack brands for hiking?",
+      "answer": "A wide range of men's hiking backpacks is available, known for durability and weight distribution, including: Osprey, Gregory, The North Face, Columbia, Salomon, and Jack Wolfskin."
+    },
+    {
+      "question": "What are the best travel backpack brands for men?",
+      "answer": "For style and functionality, the top global brands for travel backpacks include: Tumi, Samsonite, Herschel, Nike (performance line), Pacsafe (for security), and Thule."
+    },
+    {
+      "question": "Which is better for hiking: Ripstop Nylon or Polyester?",
+      "answer": "It depends on your needs; Ripstop Nylon is ideal for hiking as it is lighter and more resistant to tears and water, while Polyester is a cost-effective option for daily use and urban travel."
+    }
+  ];
   /* =======================
       Schema
   ======================= */
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqData.map((faq) => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer,
+      },
+    })),
+  };
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -79,53 +105,69 @@ const Home: NextPage = () => {
         <link rel="apple-touch-icon" href="/logo192.png"></link>
         <meta name="robots" content="index, follow" />
         <meta name="theme-color" content="#000" />
+
+
+        {/* =======================
+           SEO & Meta Tags
+      ======================= */}
+        <title>{title}</title>
+        <meta name="description" content={description} />
+
+        {/* إضافة وسم الـ Canonical المفتقد */}
+        <link rel="canonical" href={canonical} />
+
+        {/* Social Media (OG & Twitter) */}
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={IMAGE} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonical} />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={IMAGE} />
+
+        {/* Multi-language SEO (Hreflang) */}
+        <link rel="alternate" href={`${BASE_URL}`} hrefLang="x-default" />
+        <link rel="alternate" href={`${BASE_URL}/en`} hrefLang="en-MA" />
+        <link rel="alternate" href={`${BASE_URL}/ar`} hrefLang="ar-MA" />
+        <link rel="alternate" href={`${BASE_URL}/fr`} hrefLang="fr-MA" />
+
+        {/* =======================
+           Schemas
+      ======================= */}
+        <Script
+          id="website-schema"
+          type="application/ld+json"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
+        <Script
+          id="collections-schema"
+          type="application/ld+json"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionsSchema) }}
+        />
+
+        <Script
+          id="faq-schema"
+          type="application/ld+json"
+          strategy="afterInteractive"
+
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+
+        <Script
+          id="organization-schema"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
       </head>
 
       <body>
         <LayoutContent>
 
-          {/* =======================
-           SEO & Meta Tags
-      ======================= */}
-          <title>{title}</title>
-          <meta name="description" content={description} />
-
-          {/* إضافة وسم الـ Canonical المفتقد */}
-          <link rel="canonical" href={canonical} />
-
-          {/* Social Media (OG & Twitter) */}
-          <meta property="og:title" content={title} />
-          <meta property="og:description" content={description} />
-          <meta property="og:image" content={IMAGE} />
-          <meta property="og:type" content="website" />
-          <meta property="og:url" content={canonical} />
-
-          <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:title" content={title} />
-          <meta name="twitter:description" content={description} />
-          <meta name="twitter:image" content={IMAGE} />
-
-          {/* Multi-language SEO (Hreflang) */}
-          <link rel="alternate" href={`${BASE_URL}`} hrefLang="x-default" />
-          <link rel="alternate" href={`${BASE_URL}/en`} hrefLang="en-MA" />
-          <link rel="alternate" href={`${BASE_URL}/ar`} hrefLang="ar-MA" />
-          <link rel="alternate" href={`${BASE_URL}/fr`} hrefLang="fr-MA" />
-
-          {/* =======================
-           Schemas
-      ======================= */}
-          <Script
-            id="website-schema"
-            type="application/ld+json"
-            strategy="afterInteractive"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-          />
-          <Script
-            id="collections-schema"
-            type="application/ld+json"
-            strategy="afterInteractive"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionsSchema) }}
-          />
 
           {/* =======================
            Content

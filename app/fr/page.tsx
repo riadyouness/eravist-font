@@ -15,9 +15,36 @@ const Home: NextPage = () => {
   const canonical = `${BASE_URL}/fr`;
   const IMAGE = `${BASE_URL}/default-product.webp`;
 
+  const faqData = [
+    {
+      "question": "Quelles sont les meilleures marques de sacs à dos de randonnée pour hommes ?",
+      "answer": "Une large gamme de sacs à dos de randonnée est disponible, reconnue pour leur durabilité et leur confort de portage, notamment : Osprey, Gregory, The North Face, Columbia, Salomon et Jack Wolfskin."
+    },
+    {
+      "question": "Quelles sont les meilleures marques de sacs à dos de voyage pour hommes ?",
+      "answer": "Pour allier style et fonctionnalité lors de vos voyages, les marques incontournables sont : Tumi, Samsonite, Herschel, Nike (gamme technique), Pacsafe (pour la sécurité) et Thule."
+    },
+    {
+      "question": "Quel est le meilleur choix pour la randonnée : Nylon Ripstop ou Polyester ?",
+      "answer": "Le choix dépend de l'usage. Le Nylon Ripstop est idéal pour la randonnée car il est plus léger et plus résistant aux déchirures et à l'eau, tandis que le Polyester est une option plus économique pour un usage quotidien ou urbain."
+    }
+  ];
+
   /* =======================
       Schema
   ======================= */
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqData.map((faq) => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer,
+      },
+    })),
+  };
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -84,6 +111,15 @@ const Home: NextPage = () => {
         strategy="afterInteractive"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionsSchema) }}
       />
+
+<Script
+        id="faq-schema"
+        type="application/ld+json"
+        strategy="afterInteractive"
+
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+
 
       {/* =======================
            Content
