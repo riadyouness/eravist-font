@@ -14,22 +14,33 @@ const Home: NextPage = () => {
   const description = "Découvrez des sacs à dos de haute qualité, du matériel de voyage et de l'équipement d'aventure au Maroc. Livraison gratuite dès 350 Dhs.";
   const canonical = `${BASE_URL}/fr`;
   const IMAGE = `${BASE_URL}/default-product.webp`;
-
   const faqData = [
     {
       "question": "Quelles sont les meilleures marques de sacs à dos de randonnée pour hommes ?",
-      "answer": "Une large gamme de sacs à dos de randonnée est disponible, reconnue pour leur durabilité et leur confort de portage, notamment : Osprey, Gregory, The North Face, Columbia, Salomon et Jack Wolfskin."
+      "answer": "Pour la randonnée au Maroc, les marques les plus recommandées sont Osprey, Gregory, The North Face, et Salomon. Elles offrent une excellente répartition du poids et une durabilité accrue pour les sentiers difficiles.",
+      "link": "https://eravist.vercel.app/fr/shop/premium"
     },
     {
-      "question": "Quelles sont les meilleures marques de sacs à dos de voyage pour hommes ?",
-      "answer": "Pour allier style et fonctionnalité lors de vos voyages, les marques incontournables sont : Tumi, Samsonite, Herschel, Nike (gamme technique), Pacsafe (pour la sécurité) et Thule."
+      "question": "Où acheter des sacs à dos de voyage premium au Maroc ?",
+      "answer": "Vous pouvez trouver une sélection exclusive de sacs à dos premium (Samsonite, Tumi, Thule) chez Eravist, avec une livraison gratuite partout au Maroc pour toute commande supérieure à 350 DH.",
+      "link": "https://eravist.vercel.app/fr/shop"
+    },
+    {
+      "question": "Quels sont les nouveaux arrivages de sacs à dos cette saison ?",
+      "answer": "Nos derniers arrivages incluent des modèles innovants de The North Face et des sacs techniques adaptés aux nouvelles tendances du voyage et de l'aventure.",
+      "link": "https://eravist.vercel.app/fr/shop/arrivals"
     },
     {
       "question": "Quel est le meilleur choix pour la randonnée : Nylon Ripstop ou Polyester ?",
-      "answer": "Le choix dépend de l'usage. Le Nylon Ripstop est idéal pour la randonnée car il est plus léger et plus résistant aux déchirures et à l'eau, tandis que le Polyester est une option plus économique pour un usage quotidien ou urbain."
+      "answer": "Le Nylon Ripstop est largement supérieur pour la randonnée car il est plus léger et résistant aux déchirures. Le polyester est plus adapté à un usage urbain quotidien.",
+      "link": "https://eravist.vercel.app/fr/blog"
+    },
+    {
+      "question": "Pourquoi choisir le sac à dos The North Face Surge pour le voyage ?",
+      "answer": "Le modèle The North Face Surge est l'un des plus polyvalents, offrant des compartiments dédiés pour ordinateur et une suspension certifiée par l'ACA pour un confort optimal durant vos déplacements.",
+      "link": "https://eravist.vercel.app/en/product/the-north-face-surge"
     }
   ];
-
   /* =======================
       Schema
   ======================= */
@@ -45,7 +56,7 @@ const Home: NextPage = () => {
       },
     })),
   };
-  
+
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",

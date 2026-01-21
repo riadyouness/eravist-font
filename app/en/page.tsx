@@ -17,16 +17,29 @@ const Home: NextPage = () => {
   const IMAGE = `${BASE_URL}/default-product.webp`;
   const faqData = [
     {
-      "question": "What are the best men's backpack brands for hiking?",
-      "answer": "A wide range of men's hiking backpacks is available, known for durability and weight distribution, including: Osprey, Gregory, The North Face, Columbia, Salomon, and Jack Wolfskin."
+      "question": "What are the best men's backpack brands for hiking in Morocco?",
+      "answer": "For hiking and trekking in Morocco, the most recommended brands are Osprey, Gregory, The North Face, and Salomon. These brands offer superior durability and advanced suspension systems designed for rugged terrains.",
+      "link": "https://eravist.vercel.app/en/shop/premium"
     },
     {
-      "question": "What are the best travel backpack brands for men?",
-      "answer": "For style and functionality, the top global brands for travel backpacks include: Tumi, Samsonite, Herschel, Nike (performance line), Pacsafe (for security), and Thule."
+      "question": "Where can I buy premium travel backpacks in Morocco?",
+      "answer": "You can find an exclusive selection of premium travel brands like Samsonite, Tumi, and Thule at Eravist. We offer free delivery across Morocco for all orders over 350 DH.",
+      "link": "https://eravist.vercel.app/en/shop"
     },
     {
-      "question": "Which is better for hiking: Ripstop Nylon or Polyester?",
-      "answer": "It depends on your needs; Ripstop Nylon is ideal for hiking as it is lighter and more resistant to tears and water, while Polyester is a cost-effective option for daily use and urban travel."
+      "question": "What are the latest backpack arrivals at Eravist?",
+      "answer": "Our latest collection features the newest technical gear and stylish travel bags. We constantly update our catalog with top-tier models to ensure you have the best gear for your next adventure.",
+      "link": "https://eravist.vercel.app/en/shop/arrivals"
+    },
+    {
+      "question": "Which material is better for hiking: Ripstop Nylon or Polyester?",
+      "answer": "Ripstop Nylon is significantly better for hiking because it is lightweight, highly durable, and water-resistant. Polyester is a more budget-friendly option suitable for daily urban use.",
+      "link": "https://eravist.vercel.app/en/blog"
+    },
+    {
+      "question": "Why is the The North Face Surge backpack good for travel?",
+      "answer": "The North Face Surge is highly versatile, featuring a dedicated laptop compartment and an ACA-certified suspension system for maximum comfort during long commutes or flights.",
+      "link": "https://eravist.vercel.app/en/product/the-north-face-surge"
     }
   ];
   /* =======================
