@@ -30,6 +30,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
 
   return (
     <html lang='fr' dir='ltr'>
+      
       <head>
         <script
           id="organization-schema"
@@ -41,6 +42,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <meta name="robots" content="index, follow" />
         <meta name="theme-color" content="#000" />
       </head>
+
+
 
       <body>
         <LayoutContent>
