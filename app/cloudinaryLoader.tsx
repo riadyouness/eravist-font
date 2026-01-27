@@ -14,7 +14,7 @@ const myLoader: ImageLoader = ({ src, width, quality }) => {
   ].join(',');
 
   //return `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/${params}/${fileName}`;
-  return `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/v1768678588/${fileName}`;
+  return `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/${fileName}`;
 }
 
 export default myLoader;
