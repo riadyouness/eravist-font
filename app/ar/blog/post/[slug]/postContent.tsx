@@ -40,7 +40,7 @@ const PostContent: React.FC<PostContentProps> = ({ post, canonical }) => {
             <div className="container">
                 <main className="article-items" role="main">
 
-                    <aside className="article-media" aria-label="صورة المقال">
+                    <aside className="article-media" aria-label={displayTitle}>
                         <figure className="thumb">
                             <div className="image">
                                 {post.image && (

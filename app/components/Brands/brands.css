@@ -94,13 +94,13 @@
 
   .brands-slider img {
     position: relative;
-    width: 84px;
+    width: 90px;
+    margin: 0 auto;
     height: fit-content;
     margin-top: -6px;
-    margin-left: 50%;
     object-fit: cover;
     z-index: 10;
-    transform: scale(1.2);
+    transform: scale(1.2) translateY(3%) translateX(10%);
     transition: all 1s;
   }
 

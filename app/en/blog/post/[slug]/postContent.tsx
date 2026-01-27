@@ -89,7 +89,7 @@ const PostContent: React.FC<PostContentProps> = ({ post, canonical }) => {
                                     year: "numeric",
                                     month: "long",
                                     day: "numeric",
-                                })}
+                                })} <span></span>
                                 {post.fullname &&
                                     <span>
                                         | By <strong>{post.fullname.split(',')[0]}</strong>
