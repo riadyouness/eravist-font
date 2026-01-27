@@ -92,10 +92,11 @@ export default async function ProductPage({ params }: { params: { slug: string }
     ],
   };
 
+
   const productSchema: any = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: product.name_fr,
+    name: product.name,
     image: [image],
     description: cleanDesc,
     sku: product_sku,
@@ -105,17 +106,68 @@ export default async function ProductPage({ params }: { params: { slug: string }
       url: canonical,
       priceCurrency: "MAD",
       price: (product.price - (product.price * product.discount) / 100).toFixed(2),
+      priceValidUntil: product.dateupdate,
       availability: product.stock > product.sold ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      itemCondition: "https://schema.org/NewCondition",
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": 40,
+          "currency": "MAD"
+        },
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "MA"
+        },
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 0,
+            "maxValue": 2,
+            "unitCode": "DAY"
+          },
+          "transitTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "maxValue": 5,
+            "unitCode": "DAY"
+          }
+        }
+      },
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "MA",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 30,
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/FreeReturn"
+      }
     },
-  };
-
-  if (ratingValue) {
-    productSchema.aggregateRating = {
+    aggregateRating: {
       "@type": "AggregateRating",
       ratingValue,
       reviewCount: reviews.length,
-    };
+    },
+    review:
+      reviews.map((r: any) => ({
+        "@type": "Review",
+        "author": {
+          "@type": "Person",
+          "name": r.username
+        },
+        "datePublished": r.reviewDate,
+        "reviewBody": getDesc(r.review_text),
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": r.stars,
+          "bestRating": 5
+        }
+      }))
   }
+
+
 
   const faqSchema = faqs.length > 0 ? {
     "@context": "https://schema.org",

@@ -174,6 +174,9 @@ export default async function ProductPage({ params }: { params: { slug: string }
   }
 
 
+
+
+
   const faqSchema = faqs.length > 0 ? {
     "@context": "https://schema.org",
     "@type": "FAQPage",
