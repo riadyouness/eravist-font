@@ -8,13 +8,13 @@ const myLoader: ImageLoader = ({ src, width, quality }) => {
 
   // 2. إعدادات التحجيم والجودة (تأكد من الربط بفاصلة بين المعاملات فقط)
   const params = [
-    //`w_${width || 'auto'}`,
+    `w_${width || 'auto'}`,
     `f_auto`,
     'w_auto'
   ].join(',');
 
   //return `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/${params}/${fileName}`;
-  return `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/${fileName}`;
+  return `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/v1768678588/${fileName}`;
 }
 
 export default myLoader;
