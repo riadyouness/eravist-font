@@ -1095,21 +1095,53 @@
 
 }
 
+
+
 @media (max-width: 900px) {
+  
   .zoom-icon-ar {
     display: none !important;
   }
 
-  .product-media .spagi {
+  
+
+  .product-media {
+    width: 100%;
+    display: flex !important;
+    flex-direction: column !important;
+    grid-column: span 3;
+    z-index: 0;
+  }
+
+  .product-page .thumb {
+    position: relative;
+    width: 100% !important;
+    height: 450px !important;
+    padding: 3rem 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: rgba(58, 51, 51, 0) !important;
+  }
+
+  .product-page .thumb img {
+    position: relative;
+    width: 100% !important;
+    height: fit-content !important;
+    object-fit: cover;
+  }
+
+  .product-media .thumb .spagi {
     position: absolute;
-    bottom: 120px;
+    bottom: 1rem;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
     gap: 10px;
     z-index: 100;
   }
-
 
   .product-media .spagi .bx {
     display: block;
@@ -1135,41 +1167,25 @@
     width: 100% !important;
     padding: 0;
     overflow: hidden;
-    position: relative;
   }
 
-
-  /* Sticky left image */
-  .product-media {
-    width: 100%;
-    grid-column: span 3;
-    display: grid;
-    grid-template-columns: 80px 1fr;
-    flex: 1;
-    position: sticky;
-    height: 100vh;
-    top: 6rem;
-    z-index: 0;
-
+  .product-data .share-btns {
+    position: absolute;
+    top: -8rem;
+    right: -0.5rem;
+    gap: 0rem;
+    display: none;
   }
 
-  .product-page .thumb {
-    width: 100% !important;
-    height: 80vh !important;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+  .product-data .share-btns .share-btn {
+    transform: scale(0.6);
   }
-
-  .product-page .thumb img {
-    position: relative;
-    width: 100% !important;
-    height: fit-content !important;
-    object-fit: cover;
-  }
-
-
+  
+  
+  
+  
+  
+  
   .product-data .actions {
     grid-template-columns: 1fr 50px 50px;
     background-color: #fff;
@@ -1198,7 +1214,6 @@
     grid-column: span 3;
     background-color: #fff;
     overflow: hidden;
-    position: relative;
   }
 
   .product-data .product-title {
@@ -1222,10 +1237,6 @@
     object-fit: cover;
   }
 
-  .product-data .share-btns-ar {
-    position: absolute;
-    display: none;
-  }
 
 }
 

@@ -170,18 +170,22 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
                 decoding="async"
                 sizes="(max-width: 768px) 90vw, 400px"
               />
-            </div>
 
 
-            <div className="spagi">
-              {images.map((img, i) => (
-                <div
-                  key={i}
-                  className={i === activeIndex ? "bx active" : "bx"}
-                  onClick={() => setActiveIndex(i)}
-                ></div>
-              ))}
+
+              <div className="spagi">
+                {images.map((img, i) => (
+                  <div
+                    key={i}
+                    className={i === activeIndex ? "bx active" : "bx"}
+                    onClick={() => setActiveIndex(i)}
+                  ></div>
+                ))}
+              </div>
+
+              
             </div>
+
           </div>
 
           {/* ---------- PRODUCT DATA ---------- */}

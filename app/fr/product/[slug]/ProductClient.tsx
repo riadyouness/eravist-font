@@ -179,6 +179,7 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
 
 
             <div className="thumb">
+             
               <Image
                 src={images[activeIndex]}
                 alt={product.name}
@@ -188,19 +189,19 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
                 decoding="async"
                 sizes="(max-width: 768px) 90vw, 400px"
               />
+              
+              <div className="spagi">
+                {images.map((img, i) => (
+                  <div
+                    key={i}
+                    className={i === activeIndex ? "bx active" : "bx"}
+                    onClick={() => setActiveIndex(i)}
+                  ></div>
+                ))}
+              </div>
 
             </div>
 
-
-            <div className="spagi">
-              {images.map((img, i) => (
-                <div
-                  key={i}
-                  className={i === activeIndex ? "bx active" : "bx"}
-                  onClick={() => setActiveIndex(i)}
-                ></div>
-              ))}
-            </div>
           </div>
 
           {/* ---------- PRODUCT DATA ---------- */}
