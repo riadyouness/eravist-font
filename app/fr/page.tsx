@@ -107,7 +107,6 @@ const Home: NextPage = () => {
       <link rel="alternate" href={`${BASE_URL}/en`} hrefLang="en-MA" />
       <link rel="alternate" href={`${BASE_URL}/ar`} hrefLang="ar-MA" />
       <link rel="alternate" href={`${BASE_URL}/fr`} hrefLang="fr-MA" />
-
       {/* =======================
            Schemas
       ======================= */}
