@@ -8,6 +8,15 @@
 }
 
 
+@font-face {
+    font-family: 'nunito';
+    font-style: normal;
+    font-weight: 300;
+    font-display: swap;
+    src: url('/fonts/nunito.woff2') format('woff2');
+    font-stretch: normal;
+}
+
 
 
 @font-face {
@@ -62,13 +71,13 @@
     padding: 0px;
     margin: 0px;
     box-sizing: border-box;
-    font-family: 'Open Sans', sans-serif;
+    font-family: 'nunito', sans-serif;
     text-decoration: none;
     list-style: none;
 }
 
 html {
-    font-family: "Open Sans", system-ui, sans-serif;
+    font-family: "nunito", system-ui, sans-serif;
     font-size: 16px;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
@@ -115,7 +124,7 @@ h6 {
 }
 
 .link {
-    font-family: 'Open Sans', sans-serif !important;
+    font-family: 'nunito', sans-serif !important;
 
 }
 

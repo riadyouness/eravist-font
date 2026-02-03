@@ -42,6 +42,8 @@ function Footer() {
     aboutItems: [
       { name: "About us", link: "/en/about" },
       { name: "Our History", link: "/en/about#history" },
+      { name: "Contact us", link: "/en/contact" },
+
     ],
     termItems: [
       { name: "Terms & Conditions", link: "/en/about/terms-conditions" },

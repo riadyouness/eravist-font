@@ -3,6 +3,8 @@ import HeaderSlim from '@/app/components/english/Header/HeaderSlim'
 import Footer from '@/app/components/english/Footer/Footer'
 import WhatsAppButton from '@/app/components/english/Footer/WhatsAppButton';
 import Image from 'next/image';
+import Services from '@/app/components/english/Lists/Services';
+import ContactContent from './contactContent';
 
 export default async function ContactPage() {
     const NEXT_PUBLIC_EMAIL = process.env.NEXT_PUBLIC_EMAIL;
@@ -61,74 +63,36 @@ export default async function ContactPage() {
             <section className="contact-section">
 
                 <div className="container">
+
                     <div className="contact-grid">
 
 
-                        <div className="contact-form">
-                            <div className="heading">
-                                <h1 className="heading-title">Contact Us: We're Here to Help</h1>
-                                <p className="para">
-                                    At <strong>Eravist</strong>, our relationship with our community is built on trust and communication. Whether you have a question about our craftsmanship, need help with an order, or are interested in a wholesale partnership in the Moroccan market, our team is ready to assist you.
-                                </p>
-                            </div>
-                            <form className="pure-form">
-                                <div className="form-group">
-                                    <label>Full Name</label>
-                                    <input type="text" placeholder="Your Name" required />
-                                </div>
-
-                                <div className="form-row">
-                                    <div className="form-group">
-                                        <label>Email Address</label>
-                                        <input type="email" placeholder="mail@example.com" required />
-                                    </div>
-                                    <div className="form-group">
-                                        <label>Subject</label>
-                                        <input type="text" placeholder="How can we help?" required />
-                                    </div>
-                                </div>
-
-                                <div className="form-group">
-                                    <label>Message</label>
-                                    <textarea rows={5} placeholder="Write your message here..."></textarea>
-                                </div>
-                                <div className="form-button">
-                                    <button type="submit" className="submit-btn">Send Message</button>
-                                </div>
-                            </form>
-                        </div>
-
+                        <ContactContent/>
 
                         <div className="contact-info">
 
                             <div className="content-info">
 
-                                <div className="heading">
-                                    <div style={{ position: 'relative', marginLeft:'-0rem', width:'40px' , height: '40px' }}>
-                                        <Image
-                                            src='/logo-light.svg'
-                                            alt='Eravist Logo'
-                                            fill
-                                            style={{ objectFit: 'contain' }}
-                                            priority
-                                        />
-                                       
+                                <div className="contact-heading">
+                                    <h3 className="subtitle">Eravist Teamy.</h3>
+                                    <div className="desc desc-small">
+                                        <p className='parag'>
+                                            Based in the heart of Morocco, Eravist operates with a focus on quality and local
+                                            heritage.
+                                        </p>
                                     </div>
-                                    <br />
-                                        <br />
-                                      
-                                    <h1 className="heading-title">Our Office</h1>
-                                    <p className="para">
-                                        Based in the heart of Morocco, Eravist operates with a focus on quality and local heritage.
-                                    </p>
                                 </div>
 
+
                                 <div className="data">
+                                    <h3 className="subtitle">Our Office</h3>
                                     <div className="field">
-                                        <strong>Email:</strong> <span>{NEXT_PUBLIC_EMAIL}</span>
+                                        <strong>Email:</strong>
+                                        <span>{NEXT_PUBLIC_EMAIL}</span>
                                     </div>
                                     <div className="field">
-                                        <strong>Phone:</strong> <span>{NEXT_PUBLIC_PHONE}</span>
+                                        <strong>Phone:</strong>
+                                        <span>{NEXT_PUBLIC_PHONE}</span>
                                     </div>
                                     <div className="field">
                                         <strong>Hours:</strong> <span>Monday - Friday: 9:00 AM - 6:00 PM</span>
@@ -141,18 +105,18 @@ export default async function ContactPage() {
 
                     </div>
 
+
+
                 </div>
 
                 <WhatsAppButton />
-
-                <div className="copyright-sm">
-                    <p>© All Rights Reserved | 2022 - 2025 ERAVIST STORES.</p>
-                </div>
 
 
             </section>
 
 
+            <Services />
+            <Footer />
 
 
         </>

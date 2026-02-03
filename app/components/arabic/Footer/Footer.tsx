@@ -42,6 +42,8 @@ function Footer() {
     aboutItems: [
       { name: "من نحن", link: "/ar/about" },
       { name: "تاريخنا", link: "/ar/about#history" },
+      { name: "اتصل بنا", link: "/ar/contact" },
+
     ],
     termItems: [
       { name: "الشروط والأحكام", link: "/ar/about/terms-conditions" },

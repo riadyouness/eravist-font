@@ -2,19 +2,20 @@
    FOOTER – CLEAN & PROFESSIONAL
    ========================================================= */
 
-.footer-main.ar {
-  position: relative;
-  z-index: 100;
-  background: linear-gradient(to left, #1f2c33, #2c363b, rgb(31, 41, 48), #1c2429);
-  color: #fff;
-  padding: 60px 0px 10px;
-  overflow: hidden;
-  font-size: 13.5px;
-}
-.footer-main-sm {
-  background: linear-gradient(to left, #414c53, #414c53, rgb(59, 71, 78), #414c53);
-}
-
+   .footer-main {
+    position: relative;
+    z-index: 100;
+    background: linear-gradient(to left, #111416, #15191b);
+    color: #fff;
+    padding: 60px 0px 10px;
+    overflow: hidden;
+    font-size: 13.5px;
+  }
+  
+  .footer-main-sm {
+    background: linear-gradient(to left, #111416, #15191b);
+  }
+  
 /* ================== GRID ================== */
 
 .footer-main .row {
