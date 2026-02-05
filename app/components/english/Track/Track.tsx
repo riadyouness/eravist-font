@@ -13,29 +13,35 @@ export default function Track() {
 
             <div className="row">
                 <div className="banner-1">
-                    <img src="banner-1.jpg" alt="" />
+                    <Image
+                        src="banner-store.jpg"
+                        fill
+                        className="object-cover"
+                        priority
+                        alt="Our New Travel Gear and Backpack Store"
+                    />
                 </div>
                 <div className="track-content">
 
 
-                        <div className="item item-img">
-                            <div className="heading">
-                                <h2 className="logo-box">  <Image width={100} height={100} src="/logo.svg" alt="Eravist" /> <span>eravist</span></h2>
-                                <h3 className="title-box">Fast Shipping Across Morocco</h3>
-                            </div>
-                            <div className="box">
-                                <p>
-                                    We deliver to all cities in Morocco, including Casablanca, Rabat,
-                                    Marrakech, Tangier, Fes, and more. Orders are shipped quickly and
-                                    handled by trusted local delivery partners.
-                                </p>
-                                <ul>
-                                    <li><i className="icon-true"></i> Delivery time: 24–72 hours</li>
-                                    <li><i className="icon-true"></i> Cash on Delivery available</li>
-                                    <li><i className="icon-true"></i> Secure and reliable shipping</li>
-                                </ul>
-                            </div>
+                    <div className="item item-img">
+                        <div className="heading">
+                            <h2 className="logo-box">  <Image width={100} height={100} src="/logo.svg" alt="Eravist" /> <span>eravist</span></h2>
+                            <h3 className="title-box">Fast Shipping Across Morocco</h3>
                         </div>
+                        <div className="box">
+                            <p>
+                                We deliver to all cities in Morocco, including Casablanca, Rabat,
+                                Marrakech, Tangier, Fes, and more. Orders are shipped quickly and
+                                handled by trusted local delivery partners.
+                            </p>
+                            <ul>
+                                <li><i className="icon-true"></i> Delivery time: 24–72 hours</li>
+                                <li><i className="icon-true"></i> Cash on Delivery available</li>
+                                <li><i className="icon-true"></i> Secure and reliable shipping</li>
+                            </ul>
+                        </div>
+                    </div>
 
 
                 </div>
@@ -43,7 +49,13 @@ export default function Track() {
 
             <div className="row">
                 <div className="banner-2">
-                    <img src="banner-1.jpg" alt="" />
+                    <Image
+                        src="banner-store.jpg"
+                        fill
+                        className="object-cover"
+                        priority
+                        alt="Our New Travel Gear and Backpack Store"
+                    />
                 </div>
                 <div className="track-content track-content-2">
                     <div className="item">

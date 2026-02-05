@@ -13,7 +13,13 @@ export default function Track() {
 
             <div className="row">
                 <div className="banner-1">
-                    <img src="banner-1.jpg" alt="" />
+                    <Image
+                        src="banner-store.jpg"
+                        fill
+                        className="object-cover"
+                        priority
+                        alt="Notre nouveau magasin d'équipement de voyage et de sacs à dos"
+                    />
                 </div>
                 <div className="track-content">
 
@@ -45,7 +51,13 @@ export default function Track() {
 
             <div className="row">
                 <div className="banner-2">
-                    <img src="banner-1.jpg" alt="" />
+                    <Image
+                        src="banner-store.jpg"
+                        fill
+                        className="object-cover"
+                        priority
+                        alt="Notre nouveau magasin d'équipement de voyage et de sacs à dos"
+                    />    
                 </div>
                 <div className="track-content track-content-2">
 
