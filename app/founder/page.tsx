@@ -15,7 +15,6 @@ export default async function FounderPage() {
                 content=""
             />
 
-
             <HeaderSlim />
 
             <section className="founder">
@@ -105,11 +104,7 @@ export default async function FounderPage() {
                                 </div>
 
                             </div>
-
                         </div>
-
-
-
                     </div>
                 </div>
             </section>

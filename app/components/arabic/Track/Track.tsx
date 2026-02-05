@@ -9,16 +9,19 @@ export default function Track() {
 
     return (
         <section className="track-section ar" dir="rtl">
-            <div className="track-content">
-                <div className="image">
-                    {/* يمكنك إضافة صورة هنا إذا لزم الأمر */}
+
+
+            <div className="row">
+                <div className="banner-1">
+                    <img src="banner-1.jpg" alt="" />
                 </div>
-                <div className="items">
+                <div className="track-content">
+
 
                     <div className="item item-img">
                         <div className="heading">
-                            <h2 className="logo-box"> 
-                                <Image width={100} height={100} src="/logo.svg" alt="إرافست" /> 
+                            <h2 className="logo-box">
+                                <Image width={100} height={100} src="/logo.svg" alt="إرافست" />
                                 <span>إرافست</span>
                             </h2>
                             <h3 className="title-box">شحن سريع إلى جميع أنحاء المغرب</h3>
@@ -36,7 +39,18 @@ export default function Track() {
                         </div>
                     </div>
 
-                    {/* تتبع الطلب */}
+
+                </div>
+            </div>
+
+            <div className="row">
+                
+                <div className="banner-2">
+                    <img src="banner-1.jpg" alt="" />
+                </div>
+
+                <div className="track-content track-content-2">
+
                     <div className="item">
                         <div className="heading">
                             <h2 className="logo-box"></h2>
@@ -53,8 +67,8 @@ export default function Track() {
                                 onChange={(e) => setTrackId(e.target.value)}
                                 className="track-input"
                             />
-                            <Link 
-                                href={trackId ? `/ar/checkout/track-order/${trackId}` : "#"} 
+                            <Link
+                                href={trackId ? `/ar/checkout/track-order/${trackId}` : "#"}
                                 className="track-btn"
                             >
                                 تتبع طلبي الآن
@@ -64,6 +78,8 @@ export default function Track() {
 
                 </div>
             </div>
+
+
         </section>
     );
 }

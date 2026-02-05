@@ -1,76 +1,102 @@
 /* track.css */
 
-.track-section {
-    padding: 8px 0px;
+.track-section.ar {
+    padding: 0px;
     position: relative;
-    background-color: #fff;
-    height: 580px;
+    background: #fff;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-
-
+    min-height: 140vh;
+    border: 1px solid transparent;
 }
 
-.track-content {
-    background: linear-gradient(to bottom, #f1f1f1, #f5eded, #f1f1f1);
+.track-section.ar .row {
+    width: 100%;
+    height: 600px;
     position: relative;
-    height: 500px;
     overflow: hidden;
-    box-shadow: 0 3px 23px rgba(175, 68, 68, 0.067);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-
-
-}
-
-.track-section .image {
-    width: 50vw;
-    height: 540px;
-    background-color: #fff;
 }
 
 
-.track-section .items {
+.track-section.ar .row .banner-1 {
     position: absolute;
+    top: 0px;
+    left: 0px;
     width: 100%;
-    max-width: 1400px;
-    top: 50px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 6rem;
+    height: 100%;
+    position: relative;
+    z-index: 200;
+    overflow: hidden;
+
 }
 
-.track-section .item {
+.track-section.ar .row .banner-2 {
+    position: absolute;
+    top: 0;
+    left: auto;
+    right: 0;
     width: 100%;
-    grid-column: span 2;
-    height: 400px;
+    height: 100%;
+    position: relative;
+    z-index: 200;
+    overflow: hidden;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.track-section.ar .row .banner-1 img,
+.track-section.ar .row .banner-2 img {
+    width: fit-content;
+    height: 101%;
+    object-fit: cover;
+
+}
+
+.track-section.ar .row .track-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    min-width: 450px;
+    height: 100%;
+    background: linear-gradient(to bottom, #f7f7f7, #fff, #fff);
+    z-index: 300;
+
+}
+
+.track-content-2 {
+    left: auto !important;
+    right: 0;
+    background: linear-gradient(to bottom, #eef2f8, #f5eded, #eef2f8) !important;
+
+}
+
+
+.track-section.ar .item {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
     position: relative;
     border-radius: 14px;
-    padding: 0 30px;
+    padding: 6rem 30px;
     display: flex;
     flex-direction: column;
     justify-content: center;
 }
 
-.track-section .item-img {
-    margin-top: -12px;
-}
 
 
-.track-section .heading .logo-box {
+.track-section.ar .heading .logo-box {
     display: flex;
     align-items: baseline;
-    height: 60px;
+    height: 70px;
     padding: 0px 0px;
     margin-left: -4px;
+    opacity: 0.4;
 }
 
-.track-section .heading .logo-box span {
+.track-section.ar .heading .logo-box span {
     margin-left: -8px;
     color: #000;
     letter-spacing: -1px;
@@ -86,7 +112,7 @@
     padding: 5px 0px !important;
 }
 
-.track-section .heading .logo-box img {
+.track-section.ar .heading .logo-box img {
     width: fit-content;
     height: 40px;
     object-fit: cover;
@@ -98,7 +124,7 @@
     transform: translateY(4px);
 }
 
-.track-section .heading .title-box {
+.track-section.ar .heading .title-box {
     font-family: 'Open Sans', sans-serif;
     font-size: 24px;
     font-weight: 300;
@@ -111,10 +137,10 @@
     font-size: 24px;
     font-weight: 800;
     margin-bottom: 18px;
-    color: #333;
+    color: #000;
 }
 
-.track-section .box p {
+.track-section.ar .box p {
     font-size: 14px;
     line-height: 1.7;
     color: #4b5563;
@@ -129,13 +155,13 @@
     color: #333;
 }
 
-.track-section ul {
+.track-section.ar ul {
     list-style: none;
     padding: 0;
     margin: 0;
 }
 
-.track-section .item ul li {
+.track-section.ar .item ul li {
     position: relative;
     font-size: 15px;
     line-height: 15px;
@@ -146,6 +172,7 @@
     gap: 4px;
     padding-left: 2rem;
 }
+
 .track-section.ar .item ul li {
     font-size: 13px;
     line-height: 13px;
@@ -154,7 +181,7 @@
 }
 
 
-.track-section .box ul li i {
+.track-section.ar .box ul li i {
     position: absolute;
     left: 5px;
     top: 50%;
@@ -162,6 +189,7 @@
     height: 20px;
     transform: translateY(-45%) scale(1);
 }
+
 .track-section.ar .box ul li i {
     position: absolute;
     left: auto;
@@ -172,7 +200,7 @@
     transform: translateY(-45%) scale(1);
 }
 
-.track-section input {
+.track-section.ar input {
     display: block;
     width: 100%;
     max-width: 450px;
@@ -188,7 +216,7 @@
     margin-bottom: 1rem;
 }
 
-.track-section .track-btn {
+.track-section.ar .track-btn {
     display: inline-block;
     margin-top: 16px;
     padding: 18px 36px;
@@ -225,16 +253,28 @@
 
 
 
-@media (max-width:1130px) {
-    .track-section .image {
-        width: 100%;
-        margin-top: -600px;
 
+@media (max-width:780px) {
+
+
+    .track-content {
+        right: 0 !important;
+        left: auto !important;
     }
 
-    .track-section,
-    .track-content {
-        height: 1100px;
+    .track-content-2 {
+        background: linear-gradient(to bottom, #eef2f8, #f5eded, #eef2f8) !important;
+    }
 
+    .track-section.ar .item {
+        width: 100%;
+        max-width: 100vw;
+        margin: 0 !important;
+        position: relative;
+        border-radius: 14px;
+        padding: 4rem 1rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
     }
 }

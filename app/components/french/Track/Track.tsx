@@ -8,10 +8,14 @@ export default function Track() {
     const [trackId, setTrackId] = useState("");
 
     return (
-        <section className="track-section">
-            <div className="track-content">
-                <div className="image"></div>
-                <div className="items">
+        <section className="track-section ">
+
+
+            <div className="row">
+                <div className="banner-1">
+                    <img src="banner-1.jpg" alt="" />
+                </div>
+                <div className="track-content">
 
                     <div className="item item-img">
                         <div className="heading">
@@ -35,7 +39,17 @@ export default function Track() {
                         </div>
                     </div>
 
-                    {/* Order Tracking */}
+
+                </div>
+            </div>
+
+            <div className="row">
+                <div className="banner-2">
+                    <img src="banner-1.jpg" alt="" />
+                </div>
+                <div className="track-content track-content-2">
+
+
                     <div className="item">
                         <div className="heading">
                             <h2 className="logo-box"></h2>
@@ -54,8 +68,8 @@ export default function Track() {
                                 onChange={(e) => setTrackId(e.target.value)}
                                 className="track-input"
                             />
-                            <Link 
-                                href={trackId ? `/fr/checkout/track-order/${trackId}` : "#"} 
+                            <Link
+                                href={trackId ? `/fr/checkout/track-order/${trackId}` : "#"}
                                 className="track-btn"
                             >
                                 Suivre ma commande
@@ -63,8 +77,13 @@ export default function Track() {
                         </div>
                     </div>
 
+
+
                 </div>
             </div>
+
+
+
         </section>
     );
 }
