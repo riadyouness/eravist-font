@@ -15,9 +15,8 @@ export default function Track() {
                 <div className="banner-1">
                     <Image
                         src="banner-store.jpg"
+                        quality={100} 
                         fill
-                        className="object-cover"
-                        priority
                         alt="Our New Travel Gear and Backpack Store"
                     />
                 </div>
@@ -51,9 +50,8 @@ export default function Track() {
                 <div className="banner-2">
                     <Image
                         src="banner-store.jpg"
+                        quality={100} 
                         fill
-                        className="object-cover"
-                        priority
                         alt="Our New Travel Gear and Backpack Store"
                     />
                 </div>

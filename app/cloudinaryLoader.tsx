@@ -6,7 +6,8 @@ const myLoader: ImageLoader = ({ src, width, quality }) => {
   
   const params = [
     `f_auto`,
-    'w_auto'
+    'w_auto',
+    `q_${quality || 'auto'}`, 
   ].join(',');
 
   //return `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/${params}/${fileName}`;

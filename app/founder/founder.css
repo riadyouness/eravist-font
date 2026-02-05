@@ -158,7 +158,7 @@
     position: relative;
 }
 
-.founder .more-info::after{
+.founder .more-info::after {
     position: absolute;
     content: '';
     top: 1.6rem;
@@ -170,15 +170,16 @@
 }
 
 @media (max-width:920px) {
-    .contact-info-1{
-order: 2;
-border-bottom: 1px solid #aaa3;
-padding-bottom: 2rem;
+    .contact-info-1 {
+        order: 2;
+        border-bottom: 1px solid #aaa3;
+        padding-bottom: 2rem;
     }
-    .contact-info-2{
+
+    .contact-info-2 {
         order: 1;
         padding-bottom: 2rem;
         border-bottom: 1px solid #aaa3;
 
-            }
+    }
 }
