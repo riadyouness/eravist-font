@@ -14,7 +14,7 @@ export default function Track() {
             <div className="row">
                 <div className="banner-1">
                     <Image
-                        src="banner-store.jpg"
+                        src="banner-stadium.webp"
                         fill
                         className="object-cover"
                         priority

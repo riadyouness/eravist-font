@@ -324,7 +324,7 @@
 }
 
 .product-heading .product-price .price small {
-  font-family:  'Open Sans', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 14px;
   line-height: 16px;
   font-weight: 600;
@@ -758,7 +758,7 @@
   text-align: center;
   color: #444;
   padding-top: 0px;
-  transform: translateY(10px);
+  transform: translateY(8px);
 }
 
 
@@ -766,7 +766,7 @@
   margin: 6px 0;
   font-size: 18px;
   color: #aaa;
-  transform: translateY(-0.5rem);
+  transform: translateY(0rem) translateX(1px);
 }
 
 .reviews .stars .filled {
@@ -1112,7 +1112,7 @@
     display: none !important;
   }
 
-  
+
 
   .product-media {
     width: 100%;
@@ -1189,12 +1189,12 @@
   .product-data .share-btns .share-btn {
     transform: scale(0.6);
   }
-  
-  
-  
-  
-  
-  
+
+
+
+
+
+
   .product-data .actions {
     grid-template-columns: 1fr 50px 50px;
     background-color: #fff;

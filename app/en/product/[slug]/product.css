@@ -759,7 +759,7 @@
   text-align: center;
   color: #444;
   padding-top: 0px;
-  transform: translateY(10px);
+  transform: translateY(8px);
 }
 
 
@@ -767,7 +767,7 @@
   margin: 6px 0;
   font-size: 18px;
   color: #aaa;
-  transform: translateY(-0.5rem);
+  transform: translateY(0rem) translateX(1px);
 }
 
 .reviews .stars .filled {

@@ -14,7 +14,7 @@ export default function Track() {
             <div className="row">
                 <div className="banner-1">
                     <Image
-                        src="banner-store.jpg"
+                        src="banner-stadium.webp"
                         quality={100} 
                         fill
                         alt="Our New Travel Gear and Backpack Store"
