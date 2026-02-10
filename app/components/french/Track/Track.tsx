@@ -10,7 +10,6 @@ export default function Track() {
     return (
         <section className="track-section ">
 
-
             <div className="row">
                 <div className="banner-1">
                     <Image
