@@ -69,16 +69,17 @@ export default async function ContactPage() {
                         <div className="contact-info">
                             <div className="content-info">
                                 <div className="contact-heading">
-                                    <h3 className="subtitle">عن إيرفيست</h3>
+                                    <h3 className="subtitle">خدمة العملاء وما بعد البيع </h3>
                                     <div className="desc desc-small">
                                         <p className='parag'>
                                             يقع مقرنا في قلب المغرب، ونعمل في إيرفيست بتركيز تام على الجودة والتراث المحلي الأصيل.
+                                            في <strong>إرافست </strong> علاقتنا بك لا تنتهي بمجرد استلام الطلب. نحن نلتزم بمرافقتك في كل خطوة لضمان رضاك التام.
                                         </p>
                                     </div>
                                 </div>
 
                                 <div className="data">
-                                    <h3 className="subtitle">مكتبنا</h3>
+                                    <h3 className="subtitle">قنوات التواصل المباشر</h3>
                                     <div className="field">
                                         <strong>البريد الإلكتروني:</strong>
                                         <span>{NEXT_PUBLIC_EMAIL}</span>

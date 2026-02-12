@@ -67,25 +67,28 @@ export default async function ContactPage() {
                     <div className="contact-grid">
 
 
-                        <ContactContent/>
+                        <ContactContent />
 
                         <div className="contact-info">
 
                             <div className="content-info">
 
                                 <div className="contact-heading">
-                                    <h3 className="subtitle">Eravist Teamy.</h3>
+                                    <h3 className="subtitle">Customer Service & After-Sales Support</h3>
                                     <div className="desc desc-small">
                                         <p className='parag'>
-                                            Based in the heart of Morocco, Eravist operates with a focus on quality and local
-                                            heritage.
+                                            Based in the heart of Morocco, <strong> Eravist </strong>operates with a total focus on quality and authentic local heritage.
+                                        </p>
+                                        <p className='parag'>
+                                            At <strong> Eravist</strong>, our relationship with you doesn't end once you receive your order.
+                                            We are committed to supporting you every step of the way to ensure your complete satisfaction.
                                         </p>
                                     </div>
                                 </div>
 
 
                                 <div className="data">
-                                    <h3 className="subtitle">Our Office</h3>
+                                    <h3 className="subtitle">Direct Communication Channels</h3>
                                     <div className="field">
                                         <strong>Email:</strong>
                                         <span>{NEXT_PUBLIC_EMAIL}</span>

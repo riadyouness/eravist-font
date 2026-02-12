@@ -8,10 +8,9 @@
 
 
 .contact-grid {
-
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 5rem;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 4rem;
     min-height: 100vh;
     padding: 5vh 0;
 }
@@ -60,11 +59,11 @@
     flex-direction: column;
     justify-content: flex-end;
     align-items: flex-start;
-    font-size: 24px;
+    font-size: 22px;
     line-height: 30px;
     font-weight: 500;
-    color: #555;
-
+    color: #444;
+    letter-spacing: -1px;
 }
 
 .contact-heading .desc {
@@ -72,6 +71,9 @@
     padding-bottom: 1.5rem;
     width: 100%;
     max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
 }
 
 .contact-heading .desc-small {
@@ -98,7 +100,7 @@
 
 .contact-form .row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
     gap: 2rem;
 }
 

@@ -6,12 +6,11 @@
     overflow: hidden;
 }
 
-
 .contact-grid {
 
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 5rem;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 4rem;
     min-height: 100vh;
     padding: 5vh 0;
 }
@@ -42,7 +41,8 @@
 
 .contact-heading .subtitle {
     padding: 0rem 0rem;
-    height: 30px !important;
+    
+    height: 26px !important;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -60,16 +60,17 @@
     flex-direction: column;
     justify-content: flex-end;
     align-items: flex-start;
-    font-size: 24px;
+    font-size: 22px;
     line-height: 30px;
     font-weight: 500;
-    color: #555;
-
+    color: #444;
+letter-spacing: -1px;
 }
 
 .contact-heading .desc {
     padding: 0rem 0rem;
     padding-bottom: 1.5rem;
+    margin-bottom: 1rem;
     width: 100%;
     max-width: 800px;
 }
@@ -96,9 +97,10 @@
     padding: 2rem 0rem;
 }
 
+
 .contact-form .row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
     gap: 2rem;
 }
 

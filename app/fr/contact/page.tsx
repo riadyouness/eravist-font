@@ -69,18 +69,17 @@ export default async function ContactPage() {
                         <div className="contact-info">
                             <div className="content-info">
                                 <div className="contact-heading">
-                                    <h3 className="subtitle">À propos de nous</h3>
+                                    <h3 className="subtitle">Service Client & SAV</h3>
                                     <div className="desc desc-small">
                                         <p className='parag'>
-                                            Basé au cœur du Maroc, Eravist opère avec un accent sur la qualité et le patrimoine local.
-                                        </p>
+                                            Basé au cœur du Maroc, <strong>Eravist</strong> opère avec un accent sur la qualité et le patrimoine local. Chez Eravist, notre relation avec vous ne s’arrête pas à la réception de votre commande. Nous nous engageons à vous accompagner à chaque étape pour garantir votre entière satisfaction.                                        </p>
                                     </div>
                                 </div>
 
                                 <div className="data">
-                                    <h3 className="subtitle">Notre Bureau</h3>
+                                    <h3 className="subtitle">Canaux de Communication Directe</h3>
                                     <div className="field">
-                                        <strong>Email :</strong>
+                                        <strong>E-mail :</strong>
                                         <span>{NEXT_PUBLIC_EMAIL}</span>
                                     </div>
                                     <div className="field">
