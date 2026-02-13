@@ -161,11 +161,13 @@ const Home: NextPage = () => {
             <div className="items">
               <div className="item">
                 <div className="home-title">
-                  <span className="strong-ar">بحال ديما خطوة نحو القمة</span>
+                  <span className="strong-ar">ديما خمسة على خمسة.. خليك في القمة </span>
                   <h1 className="subtitle-ar">
                     إرافست — أفضل مستلزمات السفر في المغرب
                   </h1>
-                  <h2 className="subtitle-ar">احمل كل شيء وتحرك بحرية</h2>
+                  <h2 className="subtitle-ar subtitle-sm-ar"> 
+                   احمل كل شيء وتحرك بحرية <img src="/feather.png" width={40}  style={{ marginTop: '-8px' }} /> عيش  معنا
+                  </h2>
 
                 </div>
 
