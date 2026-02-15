@@ -546,6 +546,7 @@
 }
 
 .item-list .heading .line .link.ar {
+    padding: 14px 2rem !important;
     transform: translateX(-1rem);
 }
 
