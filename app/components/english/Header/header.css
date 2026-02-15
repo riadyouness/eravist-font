@@ -303,7 +303,7 @@
     transition: 0.3s;
     transform: translateY(0px) !important;
     position: relative;
-    background: #dd0311;
+    background: #cc0202;
     border-radius: 6px;
     border-top-left-radius: 0px;
     border-bottom-right-radius: 0px;
@@ -312,7 +312,7 @@
 }
 
 .header .navigation .discounts:hover {
-    background: #e7030e;
+    background: red;
 
 }
 

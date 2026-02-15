@@ -1,4 +1,4 @@
-import './../globals.css';
+import './../globals-ar.css';
 import './../index.css';
 
 import LayoutContent from "@/app/components/layoutContent";
