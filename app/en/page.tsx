@@ -159,7 +159,7 @@ const Home: NextPage = () => {
                 <div className="home-title">
                   <h1 className="strong">Eravist Premium Backpacks</h1>
                   <h2 className="subtitle">Best Travel Gear in Morocco</h2>
-                  <p className="subtitle">Carry Everything — Move Freely</p>
+                  <p className="subtitle">Move Everything — Carry Freely</p>
                 </div>
 
                 <div className="buttons">
