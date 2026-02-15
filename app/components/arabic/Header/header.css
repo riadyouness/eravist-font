@@ -37,7 +37,7 @@
     text-align: center;
     font-size: 12px;
     line-height: 12px;
-    height: 12px;
+    height: 14px;
     overflow: hidden;
     letter-spacing: 2px;
     color: #fff;
@@ -51,7 +51,7 @@
     left: 12px;
     right: auto;
     top: 50%;
-    transform: translateY(-50%);
+    transform: translateY(-60%);
     width: 24px;
     height: 24px;
     display: flex;
