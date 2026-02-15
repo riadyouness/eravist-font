@@ -166,7 +166,7 @@ const Home: NextPage = () => {
                     إرافست — أفضل مستلزمات السفر في المغرب
                   </h1>
                   <h2 className="subtitle-ar subtitle-sm-ar"> 
-                   احمل كل شيء وتحرك بحرية <img src="/feather.png" width={40}  style={{ marginTop: '-8px' }} /> عيش  معنا
+                    تحرك كل شيء واحمل الحرية <img src="/feather.png" width={40}  style={{ marginTop: '-8px' }} /> عيش  معنا
                   </h2>
 
                 </div>
