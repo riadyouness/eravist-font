@@ -71,20 +71,20 @@ export default function CollectionList() {
             {collections.map((c) => (
               <SwiperSlide key={c.id}>
                 <article className="collection">
-                  <div className="image">
-                    <Link href={`/fr/category/${c.slug}`}>
+            
+                  <Link href={`/ar/category/${c.slug}`}>
+                    <div className="image-c">
                       <Image
                         src={`${API_URL}${c.image}`}
                         alt={c.name_fr}
-                        width={440}
-                        height={440}
-                        className="img"
-                        style={{ width: 'auto', height: '400px' }}
-                        sizes="(max-width: 768px) 90vw, (max-width: 1200px) 50vw, 400px"
+                        fill
+                        className="img-c"
+                        style={{ objectFit: 'cover' }}
+                        sizes="(max-width: 768px) 90vw, (max-width: 1200px) 50vw, 600px"
                         loading="lazy"
                       />
-                    </Link>
-                  </div>
+                    </div>
+                  </Link>
 
                   <Link href={`/fr/category/${c.slug}`}>
                     <div className="badge">

@@ -601,6 +601,7 @@
     margin-top: 0rem;
     padding: 0rem;
 
+
 }
 
 /* ---------- Pagination ---------- */
@@ -643,29 +644,36 @@
     position: relative;
     cursor: pointer;
     padding: 0;
+    padding: 1rem 0;
 }
 
-.item-list .collection .image {
+.item-list .collection .image-c {
     width: 100%;
-    height: 360px;
+    max-width: 500px;
+    height: 500px;
     overflow: hidden;
     position: relative;
-    padding: 0;
-    transform: scale(1.04);
-    background-color: #000;
+    border-radius: 0.4rem ;
+    border-top-left-radius: 0px;
+    border-bottom-right-radius: 0px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
 }
 
 
-.item-list .collection .image .img {
-    width: fit-content;
-    height: 480px;
-    object-fit: cover;
-    transition: transform .4s ease;
-    transform: scale(1.1) translateY(5%);
+.item-list .collection  .image-c .img-c {
+    border-radius: 0.4rem;
+    border-top-left-radius: 0;
+    border-bottom-right-radius: 0;
+    height: 540px !important;
+    transform: scale(1) translate(0,0) !important;
+    transition: all 0.6s;
 }
 
-.item-list .collection:hover .image img {
-    transform: scale(1.1) translateY(0%);
+.item-list .collection:hover .image-c img {
+    transform: scale(1) translateY(-5%) !important;
 }
 
 .item-list .collection .image .btn-view {
