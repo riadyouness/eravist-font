@@ -36,7 +36,7 @@ const PostContent: React.FC<PostContentProps> = ({ post, canonical }) => {
     const displayContent = post.content_ar || post.content;
 
     return (
-        <div className="article-page" dir="rtl">
+        <div className="article-page ar" dir="rtl">
             <div className="container">
                 <main className="article-items" role="main">
 

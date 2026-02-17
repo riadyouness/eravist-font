@@ -1,9 +1,9 @@
 @font-face {
-    font-family: 'Outfit';
+    font-family: 'Noto Sans';
     font-style: normal;
     font-weight: 300;
     font-display: swap;
-    src: url('/fonts/Outfit.woff2') format('woff2');
+    src: url('/fonts/NotoSans.woff2') format('woff2');
     font-stretch: normal;
 }
 
@@ -24,10 +24,18 @@
     font-style: normal;
     font-weight: 300;
     font-display: swap;
-    src: url('/fonts/NotoSans.woff2') format('woff2');
+    src: url('/fonts/OpenSans.woff2') format('woff2');
     font-stretch: normal;
 }
 
+@font-face {
+    font-family: 'Cairo';
+    font-style: normal;
+    font-weight: 300;
+    font-display: swap;
+    src: url('/fonts/Cairo.woff2') format('woff2');
+    font-stretch: normal;
+}
 
 * {
     padding: 0px;
