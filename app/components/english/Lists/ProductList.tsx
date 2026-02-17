@@ -120,7 +120,7 @@ const ProductList: React.FC<ProductListProps> = ({ title }) => {
 
                                         <div className="image">
                                             <Image
-                      loader={myLoader}
+                                                loader={myLoader}
                                                 src={`${API_URL + product.image}`}
                                                 alt={product.name}
                                                 width={350}
@@ -141,10 +141,10 @@ const ProductList: React.FC<ProductListProps> = ({ title }) => {
 
                                         <div className="subtitle">{product.color}
                                             {product.size > 0 && (
-                                               <span> • {product.size} L</span>
+                                                <span> • {product.size} L</span>
                                             )}
                                         </div>
-                                        
+
                                         <p className="price">{product.finalPrice} <small>MAD</small> </p>
                                         <p className="old">{product.price} <small>MAD</small> </p>
 
@@ -157,7 +157,9 @@ const ProductList: React.FC<ProductListProps> = ({ title }) => {
                                             <i className="icon-dark-heart"></i>
                                         </button>
                                         {product.stock > product.sold ?
-                                            <button className="icon icon-cart" aria-label="Add to Cart" onClick={() => cart.addToCartlist(product.id)}>
+                                            <button className="icon icon-cart" aria-label="Add to Cart"
+                                                onClick={() => cart.addToCartlist(product.id, product.name, product.price)}
+                                            >
                                                 <i className="icon-dark-shopping"></i>
                                             </button>
                                             : <span></span>

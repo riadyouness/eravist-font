@@ -1,20 +1,16 @@
 "use client";
 
-import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import Script from "next/script";
 
 export default function FacebookPixel() {
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
   const PIXEL_ID = process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID;
 
   useEffect(() => {
-    // هذا الجزء هو الذي يعوض الـ Reload ويخبر فيسبوك أن الصفحة تغيرت
     if (typeof window.fbq !== "undefined") {
       window.fbq("track", "PageView");
     }
-  }, [pathname, searchParams]);
+  }, []);
 
   return (
     <>

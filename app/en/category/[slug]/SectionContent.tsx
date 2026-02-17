@@ -153,7 +153,8 @@ const SectionContent = ({ initialProducts, categoryName }: Props) => {
                                                 <button
                                                     className="icon icon-cart"
                                                     aria-label="Add to Cart"
-                                                    onClick={() => cart.addToCartlist(product.id)}
+                                                    onClick={() => cart.addToCartlist(product.id, product.name, product.price)}
+
                                                 >
                                                     <i className="icon-dark-shopping"></i>
                                                 </button>

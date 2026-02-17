@@ -8,7 +8,7 @@ type CartContextType = {
   wishlist: number[];
   cartlist: CartItem[];
   addToWishlist: (ID: number) => void;
-  addToCartlist: (ID: number, qty?: number) => void;
+  addToCartlist: (ID: number, p_name: string, p_price: number, qty?: number) => void;
   updateCartQty: (ID: number, qty: number) => void;
   removeFromCart: (ID: number) => void;
   removeFromWish: (ID: number) => void;
@@ -35,11 +35,21 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       if (prev.includes(ID)) return prev;
       const updated = [...prev, ID];
       Cookies.set("wishlist", JSON.stringify(updated), { expires: 7 });
+
+      //Send Data to facebook
+      if (typeof window !== "undefined" && window.fbq) {
+        window.fbq('track', 'AddToWishlist', {
+          content_ids: [ID],
+          content_name: name,
+        });
+      }
+      //Complete Send Data to facebook
+
       return updated;
     });
   };
 
-  const addToCartlist = (ID: number, qty: number = 1) => {
+  const addToCartlist = (ID: number, p_name: string, p_price: number, qty: number = 1) => {
     setCartlist(prev => {
       const existing = prev.find(item => item.id === ID);
       let updated: CartItem[];
@@ -49,6 +59,21 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
         updated = [...prev, { id: ID, quantity: qty }];
       }
       Cookies.set("cartlist", JSON.stringify(updated), { expires: 7 });
+
+
+      //Send Data to facebook
+      if (typeof window !== "undefined" && window.fbq) {
+        window.fbq('track', 'AddToCart', {
+          content_ids: [ID],
+          content_name: p_name || "Product",
+          content_type: 'product',
+          value: p_price ? p_price * qty * 0.4 : 0,
+          currency: 'MAD' 
+        });
+      }
+
+      //Complete Send Data to facebook
+
       return updated;
     });
   };

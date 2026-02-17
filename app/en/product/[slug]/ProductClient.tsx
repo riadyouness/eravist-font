@@ -158,7 +158,9 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
   }, [product.content]);
 
   const orderNow = (id: number) => {
-    cart.addToCartlist(id);
+    //cart.addToCartlist(id);
+    cart.addToCartlist(product.id, product.name, product.price)
+
     router.push("/en/checkout");
   }
 
@@ -341,8 +343,8 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
                     <button
                       className="btn btn-cart"
                       aria-label="Add to Cart"
-                      onClick={() => cart.addToCartlist(product.id)}
-                    >
+                      onClick={() => cart.addToCartlist(product.id, product.name, product.price)}
+                      >
                       <span className="cart-txt">add to cart</span>
                       <i className="icon-shopping"></i>
                     </button>

@@ -96,6 +96,15 @@ function ContentCheckout() {
 
             const data = await response.json();
 
+            if (typeof window !== "undefined" && window.fbq) {
+                window.fbq('track', 'Purchase', {
+                    content_ids: products.map((p: any) => p.id),
+                    content_type: 'product',
+                    value: total * 0.4,
+                    currency: 'MAD'
+                });
+            }
+
             Cookies.set("cartlist", JSON.stringify([]), { expires: 300 });
             router.push("/en/checkout/track-order/" + data.orderId);
 
