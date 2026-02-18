@@ -120,8 +120,9 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
     return null;
   }, [product.content_ar]);
 
-  const orderNow = (id: number) => {
-    cart.addToCartlist(id);
+  const orderNow = (id: number, name_ar: string, price:number) => {
+    cart.addToCartlist(product.id, product.name_ar, product.price)
+
     router.push("/ar/checkout");
   }
 
@@ -163,7 +164,7 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
             <div className="thumb">
               <Image
                 src={images[activeIndex]}
-                alt={product.name}
+                alt={product.name_ar}
                 fill
                 priority
                 fetchPriority="high"
@@ -183,7 +184,7 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
                 ))}
               </div>
 
-              
+
             </div>
 
           </div>
@@ -277,7 +278,8 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
                   {product.stock > product.sold ?
                     <button
                       className="btn btn-buy"
-                      onClick={() => orderNow(product.id)}
+                      onClick={() => orderNow(product.id, product.name_ar, product.price)}
+
                     >
                       اطلب الآن
                     </button>
@@ -288,7 +290,8 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
                     <button
                       className="btn btn-cart"
                       aria-label="أضف إلى السلة"
-                      onClick={() => cart.addToCartlist(product.id)}
+                      onClick={() => cart.addToCartlist(product.id, product.name_ar, product.price)}
+
                     >
                       <span className="cart-txt">أضف إلى السلة</span>
                       <i className="icon-shopping"></i>

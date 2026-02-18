@@ -117,7 +117,7 @@ const ProductList: React.FC<ProductListProps> = ({ title }) => {
                                         <div className="image">
                                             <Image
                                                 src={`${API_URL + product.image}`}
-                                                alt={product.name}
+                                                alt={product.name_fr}
                                                 width={350}
                                                 height={450}
                                                 sizes="(max-width: 768px) 50vw, 25vw"
@@ -155,7 +155,8 @@ const ProductList: React.FC<ProductListProps> = ({ title }) => {
                                             <button
                                                 className="icon icon-cart"
                                                 aria-label="Ajouter au panier"
-                                                onClick={() => cart.addToCartlist(product.id)}
+                                                onClick={() => cart.addToCartlist(product.id, product.name_fr, product.price)}
+
                                             >
                                                 <i className="icon-dark-shopping"></i>
                                             </button>

@@ -156,7 +156,9 @@ const ProductList: React.FC<ProductListProps> = ({ title }) => {
                                             <i className="icon-dark-heart"></i>
                                         </button>
                                         {product.stock > product.sold ? (
-                                            <button className="icon icon-cart" aria-label="إضافة للسلة" onClick={() => cart.addToCartlist(product.id)}>
+                                            <button className="icon icon-cart" aria-label="إضافة للسلة"
+                                                onClick={() => cart.addToCartlist(product.id, product.name_ar, product.price)}
+                                            >
                                                 <i className="icon-dark-shopping"></i>
                                             </button>
                                         ) : <span />}
