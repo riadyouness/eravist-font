@@ -49,6 +49,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         </LayoutContent>
 
         <GoogleAnalytics gaId={GOOGLE_ANALYTIC_ID} />
+        <FacebookPixel />
 
       </body>
     </html>
