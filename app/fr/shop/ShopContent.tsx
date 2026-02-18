@@ -336,7 +336,7 @@ const ShopContent = () => {
                                                 <span> • {product.size} L</span>
                                             )}
                                         </div>
-                                       
+
                                         <p className="price">{getNewPrice(product.price, product.discount)} <small>MAD</small></p>
                                         {product.discount > 0 && <p className="old">{product.price} <small>MAD</small></p>}
                                     </div>
@@ -346,7 +346,9 @@ const ShopContent = () => {
                                             <i className="icon-dark-heart"></i>
                                         </button>
                                         {product.stock > product.sold ? (
-                                            <button className="icon icon-cart" aria-label="Ajouter au panier" onClick={() => cart.addToCartlist(product.id)}>
+                                            <button className="icon icon-cart" aria-label="Ajouter au panier"
+                                                onClick={() => cart.addToCartlist(product.id, product.name_fr, product.price)}
+                                            >
                                                 <i className="icon-dark-shopping"></i>
                                             </button>
                                         ) : <span></span>}

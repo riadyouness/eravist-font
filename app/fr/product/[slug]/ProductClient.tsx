@@ -143,8 +143,9 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
     return null;
   }, [product.content_fr]);
 
-  const orderNow = (id: number) => {
-    cart.addToCartlist(id);
+  const orderNow = (id: number ,name_fr:string, price:number) => {
+    cart.addToCartlist(id, name_fr, price)
+
     router.push("/fr/checkout");
   }
 
@@ -291,7 +292,8 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
                   {product.stock > product.sold ?
                     <button
                       className="btn btn-buy"
-                      onClick={() => orderNow(product.id)}
+                      onClick={() => orderNow(product.id, product.name_fr, product.price)}
+
                     >
                       Commander Maintenant
                     </button>
@@ -302,7 +304,8 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
                     <button
                       className="btn btn-cart"
                       aria-label="Ajouter au panier"
-                      onClick={() => cart.addToCartlist(product.id)}
+                      onClick={() => cart.addToCartlist(product.id, product.name_fr, product.price)}
+
                     >
                       <span className="cart-txt">ajouter au panier</span>
                       <i className="icon-shopping"></i>
