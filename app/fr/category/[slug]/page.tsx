@@ -67,7 +67,7 @@ export default async function CategoryPage({
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Accueil", item: `${BASE_URL}/fr` },
       { "@type": "ListItem", position: 2, name: "Boutique", item: `${BASE_URL}/fr/shop` },
-      { "@type": "ListItem", position: 3, name: data.name_fr, item: canonical },
+      { "@type": "ListItem", position: 3, name: title, item: canonical },
     ],
   };
 

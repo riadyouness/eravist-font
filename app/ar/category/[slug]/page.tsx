@@ -66,7 +66,7 @@ export default async function CategoryPageAr({
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "الرئيسية", item: `${BASE_URL}/ar` },
       { "@type": "ListItem", position: 2, name: "المتجر", item: `${BASE_URL}/ar/shop` },
-      { "@type": "ListItem", position: 3, name: data.name_ar, item: canonical },
+      { "@type": "ListItem", position: 3, name: title, item: canonical },
     ],
   };
 

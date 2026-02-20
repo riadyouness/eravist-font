@@ -117,7 +117,7 @@ const ProductList: React.FC<ProductListProps> = ({ title }) => {
                                         <div className="image">
                                             <Image
                                                 src={`${API_URL + product.image}`}
-                                                alt={product.name_fr}
+                                                alt={product.name_fr + ' ' + product.name}
                                                 width={350}
                                                 height={450}
                                                 sizes="(max-width: 768px) 50vw, 25vw"
