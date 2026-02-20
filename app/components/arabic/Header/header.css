@@ -37,7 +37,7 @@
     text-align: center;
     font-size: 12px;
     line-height: 12px;
-    height: 14px;
+    height: 12px;
     overflow: hidden;
     letter-spacing: 2px;
     color: #fff;
@@ -295,7 +295,7 @@
 
 .header.ar .navigation a {
 
-    font-family: 'Open Sans', sans-serif !important;
+    font-family: 'Noto Sans', sans-serif !important;
     font-size: 15.5px !important;
     line-height: 15.5px !important;
     color: #fff !important;

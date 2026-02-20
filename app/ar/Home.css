@@ -127,7 +127,7 @@
 }
 
 .hero .item .btn-shop {
-    font-family: 'IBM Plex', sans-serif !important;
+    font-family: 'Noto Sans', sans-serif !important;
 
     background: linear-gradient(to right, #f21c1cee, #f21c1c);
     font-weight: 500;
@@ -140,7 +140,7 @@
 }
 
 .hero .item .btn-ghost {
-    font-family: 'IBM Plex', sans-serif !important;
+    font-family: 'Noto Sans', sans-serif !important;
 
     background: linear-gradient(to right, #fff, #f1f1f1, #fff);
     color: #000;

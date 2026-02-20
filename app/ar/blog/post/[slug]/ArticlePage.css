@@ -108,6 +108,7 @@
 }
 .article-page.ar .article-title {
     font-family: 'Cairo', sans-serif;
+    font-weight: 400;
     font-size: 30px;
     line-height: 1.3;
     margin: 6px 0 10px 0;
