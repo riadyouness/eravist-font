@@ -201,26 +201,29 @@
 ========================================================= */
 .about-section {
     position: relative;
-    padding: 3rem 0;
+    padding:  0;
 }
 
-.about-section .image {
+.about-section .image-a {
+    position: relative;
     width: 100%;
-    max-width: 1640px;
     height: 400px;
-    margin: 0 auto;
+    overflow: hidden;
+    z-index: 0;
+
 }
 
-.about-section .image img {
+.about-section .image-a .img-a {
     width: 100%;
-    height: 100%;
+    height: fit-content;
     object-fit: cover;
 }
 
 .about-section .content {
-    background-color: #f1f1f1;
-    margin-top: -2rem;
-    padding: 4rem 1rem;
+    background-color: #fff;
+    padding: 2rem 1rem;
+    position: relative;
+    z-index: 100;
 }
 
 .about-section .meta {
@@ -243,8 +246,8 @@
 }
 
 .about-section .content.ar .title {
-    font-family: 'Noto Sans', sans-serif !important;
-    font-weight: 800;
+    font-family: 'Cairo', sans-serif !important;
+    font-weight: 500;
 }
 
 .about-section .meta .desc {

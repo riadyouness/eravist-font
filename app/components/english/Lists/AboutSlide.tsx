@@ -6,6 +6,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/autoplay";
 import { A11y, Autoplay, Navigation, Pagination, Scrollbar } from 'swiper/modules';
+import Image from "next/image";
 
 export default function AboutSlide() {
   return (
@@ -19,7 +20,7 @@ export default function AboutSlide() {
         <SwiperSlide>
           <div className="article">
             <div className="image">
-              <img
+              <Image
                 src="/banner-1.webp"
                 loading="eager"
                 fetchPriority="high"
@@ -51,7 +52,7 @@ export default function AboutSlide() {
         <SwiperSlide>
           <div className="article">
             <div className="image">
-              <img
+              <Image
                 src="/banner-2.webp"
                 loading="eager"
                 fetchPriority="high"

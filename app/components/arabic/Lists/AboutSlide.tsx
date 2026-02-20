@@ -1,10 +1,11 @@
-"use client"; 
+"use client";
 
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/autoplay";
 import { A11y, Autoplay, Navigation, Pagination, Scrollbar } from 'swiper/modules';
+import Image from "next/image";
 
 export default function AboutSlide() {
   return (
@@ -16,18 +17,18 @@ export default function AboutSlide() {
         pagination={{ clickable: true }}
       >
 
-        
-<SwiperSlide>
+
+        <SwiperSlide>
           <div className="article">
-            <div className="image">
-              <img
+            <div className="image-a">
+
+              <Image
                 src="/banner-2.webp"
-                loading="eager"
-                fetchPriority="high"
-                width="1920"
-                height="500"
                 alt="تشكيلة حقائب الظهر الخاصة بنا"
-                className="img"
+                className="img-a"
+                fill
+                style={{ objectFit: 'cover' }}
+                loading="lazy"
               />
             </div>
 
@@ -50,15 +51,14 @@ export default function AboutSlide() {
         </SwiperSlide>
         <SwiperSlide>
           <div className="article">
-            <div className="image">
-              <img
+            <div className="image-a">
+              <Image
                 src="/banner-1.webp"
-                loading="eager"
-                fetchPriority="high"
-                width="1920"
-                height="500"
                 alt="تشكيلة حقائب الظهر الخاصة بنا"
-                className="img"
+                className="img-a"
+                fill
+                style={{ objectFit: 'cover' }}
+                loading="lazy"
               />
             </div>
 
