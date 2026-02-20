@@ -94,7 +94,7 @@
 }
  .hero .item .home-title .strong-ar {
     padding: 0.5rem 0;
-    font-family: 'Noto Sans', sans-serif;
+    font-family: 'Open Sans', sans-serif;
     font-size: clamp(2vw, 10vw + 2.4rem, 0.5vw);
     font-weight: 800;
     line-height: 1.2;
@@ -509,7 +509,7 @@
 
 .blog-page.ar .article-subtitle {
     font-size: 16px !important;
-    font-family: 'Noto Sans', sans-serif !important;
+    font-family: 'Open Sans', sans-serif !important;
     font-weight: 800;
     color: #444;
 

@@ -133,11 +133,10 @@
 }
 
 .track-section.ar .heading .title-box {
-    font-family: 'Noto Sans', sans-serif !important;
-    font-size: 24px;
-    font-weight: 800;
-    margin-bottom: 18px;
-    color: #000;
+    font-family: Arial, sans-serif !important;
+    font-size: 25px;
+    font-weight: 600;
+    color: #222;
 }
 
 .track-section.ar .box p {
