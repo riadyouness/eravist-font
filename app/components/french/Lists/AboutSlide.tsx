@@ -8,7 +8,7 @@ import { A11y, Autoplay, Navigation, Pagination, Scrollbar } from 'swiper/module
 
 export default function AboutSlide() {
   return (
-    <section className="about-section">
+    <section className="about-section fr">
       <Swiper
         slidesPerView={1}
         modules={[Pagination, Scrollbar, A11y]}
@@ -36,7 +36,7 @@ export default function AboutSlide() {
                   <div className="desc">
                     <p>Depuis l'ouverture de notre boutique en ligne il y a trois ans, Eravist se concentre sur une seule promesse : créer des équipements du quotidien au design authentique, avec des matériaux durables et des détails qui simplifient la vie. Chaque pièce reflète les leçons et les progrès de notre parcours.</p>
                   </div>
-                  <div className="actions">
+                  <div className="actions fr">
                     <Link className="link" href="/fr/about">
                       À Propos
                     </Link>
@@ -68,7 +68,7 @@ export default function AboutSlide() {
                   <div className="desc">
                     <p>Eravist a débuté modestement avec une idée simple : concevoir des produits que les gens aiment réellement utiliser. Au cours des trois dernières années, notre communauté a façonné notre direction, inspirant de nouveaux designs, un meilleur confort et des fonctionnalités intelligentes adaptées à la vie réelle.</p>
                   </div>
-                  <div className="actions">
+                  <div className="actions fr">
                     <Link className="link" href="/fr/about#history">
                       Toute l'Histoire
                     </Link>

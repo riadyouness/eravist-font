@@ -115,6 +115,24 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+    <url>
+    <loc>https://eravist.vercel.app/en/category/accessories</loc>
+    <lastmod>2026-01-18</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://eravist.vercel.app/fr/category/accessories</loc>
+    <lastmod>2026-01-18</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+    <url>
+    <loc>https://eravist.vercel.app/ar/category/accessories</loc>
+    <lastmod>2026-01-18</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
   <url>
     <loc>https://eravist.vercel.app/en/contact</loc>
     <lastmod>2026-01-18</lastmod>
@@ -133,6 +151,4 @@
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
-
-
 </urlset>

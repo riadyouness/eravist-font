@@ -35,7 +35,7 @@ export default async function CategoryPage({
   const title = `${data.name} au Maroc`;
   const desc = data.content || title;
   const image = `${API_URL}${data.category_image || ""}`;
-  const canonical = `${BASE_URL}/fr/section/${slug}`;
+  const canonical = `${BASE_URL}/fr/category/${slug}`;
 
   // Structured data: CollectionPage
   const collectionSchema = {
@@ -72,10 +72,10 @@ export default async function CategoryPage({
   };
 
   const alternatives = {
-    'fr-MA': `${BASE_URL}/fr/section/${slug}`,
-    'en-MA': `${BASE_URL}/en/section/${slug}`,
-    'ar-MA': `${BASE_URL}/ar/section/${slug}`,
-    'x-default': `${BASE_URL}/fr/section/${slug}`,
+    'fr-MA': `${BASE_URL}/fr/category/${slug}`,
+    'en-MA': `${BASE_URL}/en/category/${slug}`,
+    'ar-MA': `${BASE_URL}/ar/category/${slug}`,
+    'x-default': `${BASE_URL}/fr/category/${slug}`,
   };
 
   return (

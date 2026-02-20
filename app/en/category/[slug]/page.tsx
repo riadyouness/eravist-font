@@ -34,7 +34,7 @@ export default async function CategoryPage({
   const desc = data.content || title;
   const image = `${API_URL}${data.category_image || ""}`;
   const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
-  const canonical = `${BASE_URL}/en/section/${slug}`;
+  const canonical = `${BASE_URL}/en/category/${slug}`;
   // Structured data: CollectionPage
   const collectionSchema = {
     "@context": "https://schema.org",
@@ -70,9 +70,9 @@ export default async function CategoryPage({
   };
 
   const alternatives = {
-    'fr-MA':  `${BASE_URL}/fr/section/${slug}`,
-    'en-MA':  `${BASE_URL}/en/section/${slug}`,
-    'ar-MA':  `${BASE_URL}/ar/section/${slug}`,
+    'fr-MA':  `${BASE_URL}/fr/category/${slug}`,
+    'en-MA':  `${BASE_URL}/en/category/${slug}`,
+    'ar-MA':  `${BASE_URL}/ar/category/${slug}`,
     'x-default': canonical,
   };
 

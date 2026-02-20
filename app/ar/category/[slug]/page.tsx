@@ -34,7 +34,7 @@ export default async function CategoryPageAr({
   const title = `${data.name} في المغرب`;
   const desc = data.content || title;
   const image = `${API_URL}${data.category_image || ""}`;
-  const canonical = `${BASE_URL}/ar/section/${slug}`;
+  const canonical = `${BASE_URL}/ar/category/${slug}`;
 
   // Structured data: CollectionPage
   const collectionSchema = {
@@ -71,10 +71,10 @@ export default async function CategoryPageAr({
   };
 
   const alternatives = {
-    'fr-MA': `${BASE_URL}/fr/section/${slug}`,
-    'en-MA': `${BASE_URL}/en/section/${slug}`,
-    'ar-MA': `${BASE_URL}/ar/section/${slug}`,
-    'x-default': `${BASE_URL}/ar/section/${slug}`, // Par défaut vers l'arabe ici
+    'fr-MA': `${BASE_URL}/fr/category/${slug}`,
+    'en-MA': `${BASE_URL}/en/category/${slug}`,
+    'ar-MA': `${BASE_URL}/ar/category/${slug}`,
+    'x-default': `${BASE_URL}/ar/category/${slug}`, // Par défaut vers l'arabe ici
   };
 
   return (

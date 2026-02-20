@@ -11,6 +11,7 @@ import HomeClient from "./homeClient";
 import WhatsAppButton from "@/app/components/english/Footer/WhatsAppButton";
 import LayoutContent from "./components/layoutContent";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import FacebookPixel from "./components/FacebookPixel";
 
 const Home: NextPage = () => {
   const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
@@ -229,6 +230,7 @@ const Home: NextPage = () => {
           <WhatsAppButton />
         </LayoutContent>
         <GoogleAnalytics gaId={GOOGLE_ANALYTIC_ID} />
+        <FacebookPixel />
 
       </body>
     </html>
