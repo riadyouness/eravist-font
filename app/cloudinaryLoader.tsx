@@ -10,8 +10,8 @@ const myLoader: ImageLoader = ({ src, width, quality }) => {
     `q_${quality || 'auto'}`, 
   ].join(',');
 
-  return `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/${params}/${fileName}`;
-  //return `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/${fileName}`;
+  //return `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/${params}/${fileName}`;
+  return `https://res.cloudinary.com/${CLOUDINARY_ID}/image/upload/${fileName}`;
 }
 
 export default myLoader;
