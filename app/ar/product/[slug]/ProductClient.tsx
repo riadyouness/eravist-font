@@ -131,7 +131,7 @@ export default function ProductClient({ product, reviews, faqs, similars }: any)
   const productColor = product.color_ar || product.color;
 
   return (
-    <div className="product-page" dir="rtl">
+    <div className="product-page ar" dir="rtl">
       <div className="container">
         <main className="product-items" role="main">
           {/* ---------- MEDIA COLUMN ---------- */}

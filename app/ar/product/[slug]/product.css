@@ -283,12 +283,12 @@
   overflow: hidden;
 }
 
-.product-heading .product-title {
-  font-size: 24px;
-  line-height: 1.5;
+.product-page.ar .product-heading .product-title {
+  font-size: 30px !important;
+  line-height: 1.4 !important;
   font-weight: 300;
   padding: 3.4rem 0;
-  padding-bottom: 1rem;
+  padding-bottom: 2rem;
   width: 100%;
   max-width: 580px;
 }
@@ -310,15 +310,15 @@
 }
 
 .product-heading .product-price .price {
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   display: flex;
   align-items: flex-end;
   gap: 0.1rem;
   font-size: 28px;
   line-height: 28px;
   height: 28px;
-  font-weight: 600;
-  color: #000;
+  font-weight: 500;
+  color: #222;
 }
 
 .product-heading .product-price .price small {
