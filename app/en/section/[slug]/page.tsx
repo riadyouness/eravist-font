@@ -34,7 +34,7 @@ export default async function CategoryPage({
   const desc = data.content || title;
   const image = `${API_URL}${data.category_image || ""}`;
   const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
-  const canonical = `${BASE_URL}/en/category/${slug}`;
+  const canonical = `${BASE_URL}/en/section/${slug}`;
   // Structured data: CollectionPage
   const collectionSchema = {
     "@context": "https://schema.org",

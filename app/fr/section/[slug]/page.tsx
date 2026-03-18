@@ -8,7 +8,6 @@ import WhatsAppButton from '@/app/components/french/Footer/WhatsAppButton';
 
 async function getCategory(slug: string) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
-console.log(`${API_URL}/api/categories/fr/slug/${slug}`)
   const res = await fetch(
     `${API_URL}/api/categories/fr/slug/${slug}`,
    // { next: { revalidate: 300 } }
@@ -35,7 +34,7 @@ export default async function CategoryPage({
   const title = `${data.name} au Maroc`;
   const desc = data.content || title;
   const image = `${API_URL}${data.category_image || ""}`;
-  const canonical = `${BASE_URL}/fr/category/${slug}`;
+  const canonical = `${BASE_URL}/fr/section/${slug}`;
 
   // Structured data: CollectionPage
   const collectionSchema = {
