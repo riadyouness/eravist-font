@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { CartContext } from "@/app/CartContext";
+import parse from "html-react-parser";
 
 // Lazy load SortByDropdown pour réduire le TBT
 const SortByDropdown = dynamic(() => import('@/app/components/arabic/Filter/SortByDropdown'), { ssr: false });
@@ -25,6 +26,16 @@ interface Product {
     sold: string;
 }
 
+interface Post {
+    id: number;
+    slug: string;
+    title: string;
+    image: string;
+    content: string;
+}
+
+
+
 interface ProductWithPrice extends Product {
     finalPrice: number;
 }
@@ -32,9 +43,13 @@ interface ProductWithPrice extends Product {
 interface Props {
     initialProducts: Product[];
     categoryName: string;
+    article: Post;
+
 }
 
-const SectionContentAr = ({ initialProducts, categoryName }: Props) => {
+
+
+const SectionContentAr = ({ initialProducts, categoryName, article }: Props) => {
     const API_URL = process.env.NEXT_PUBLIC_API_URL!;
     const cart = useContext(CartContext);
     if (!cart) return null;
@@ -184,6 +199,54 @@ const SectionContentAr = ({ initialProducts, categoryName }: Props) => {
                     </div>
 
                 </div>
+
+                {article.slug &&
+
+
+                    <div className="container">
+                        <main className="article-category " role="main">
+
+                            <aside className="article-media" aria-label="Post image">
+                                <figure className="thumb">
+                                    <div className="image">
+                                        {article.image && (
+                                            <Image
+                                                src={`${API_URL}${article.image}`}
+                                                alt={article.title}
+                                                fill
+                                                priority
+                                                fetchPriority="high"
+                                                loading="eager"
+                                                sizes="(max-width: 768px) 100vw, 50vw"
+                                            />
+                                        )}
+                                    </div>
+
+                                </figure>
+
+                            </aside>
+
+                            <article className="article-content">
+                                <div className="article-heading">
+                                    <h1 className="article-title">{article.title}</h1>
+                                </div>
+
+                                <section className="article-body" aria-labelledby="post-title">
+                                    {parse(article.content || "")}
+                                    <div className="article-footer">
+                                        <Link href={"/ar/blog/post/" + article.slug} className="btn-read">اقرأ المزيد</Link>
+                                    </div>
+                                </section>
+
+                            </article>
+
+                        </main>
+                    </div>
+
+                }
+
+
+
             </div>
         </section>
     );

@@ -5,8 +5,17 @@ import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { CartContext } from "@/app/CartContext";
+import parse from "html-react-parser";
 
 const SortByDropdown = dynamic(() => import('@/app/components/french/Filter/SortByDropdown'), { ssr: false });
+
+interface Post {
+    id: number;
+    slug: string;
+    title: string;
+    image: string;
+    content: string;
+}
 
 interface Product {
     id: number;
@@ -30,9 +39,12 @@ interface ProductWithPrice extends Product {
 interface Props {
     initialProducts: Product[];
     categoryName: string;
+    article: Post;
+
 }
 
-const SectionContent = ({ initialProducts, categoryName }: Props) => {
+
+const SectionContent = ({ initialProducts, categoryName, article }: Props) => {
     const API_URL = process.env.NEXT_PUBLIC_API_URL!;
     const cart = useContext(CartContext);
     if (!cart) return null;
@@ -77,12 +89,12 @@ const SectionContent = ({ initialProducts, categoryName }: Props) => {
 
                         <div className="filter-row">
                             <div className="filter-left">
-                            {totalItems > 1 &&
+                                {totalItems > 1 &&
 
-                                <span>
-                                    Découvrez {totalItems} articles sur ({categoryName}) disponibles
-                                </span>
-}
+                                    <span>
+                                        Découvrez {totalItems} articles sur ({categoryName}) disponibles
+                                    </span>
+                                }
                             </div>
 
                             <div className="filter-right">
@@ -96,7 +108,7 @@ const SectionContent = ({ initialProducts, categoryName }: Props) => {
                     <div className="products-items products-items-4">
                         {visibleProducts.map((product, i) => (
                             <div className="product-box" key={product.id}>
-                            {product.image &&
+                                {product.image &&
                                     <>
                                         <Link href={`/fr/product/${product.slug}`}>
                                             <div className="image">
@@ -179,6 +191,50 @@ const SectionContent = ({ initialProducts, categoryName }: Props) => {
 
                 </div>
             </div>
+            {article.slug &&
+
+
+                <div className="container">
+                    <main className="article-category " role="main">
+
+                        <aside className="article-media" aria-label="Post image">
+                            <figure className="thumb">
+                                <div className="image">
+                                    {article.image && (
+                                        <Image
+                                            src={`${API_URL}${article.image}`}
+                                            alt={article.title}
+                                            fill
+                                            priority
+                                            fetchPriority="high"
+                                            loading="eager"
+                                            sizes="(max-width: 768px) 100vw, 50vw"
+                                        />
+                                    )}
+                                </div>
+
+                            </figure>
+
+                        </aside>
+
+                        <article className="article-content">
+                            <div className="article-heading">
+                                <h1 className="article-title">{article.title}</h1>
+                            </div>
+
+                            <section className="article-body" aria-labelledby="post-title">
+                                {parse(article.content || "")}
+                                <div className="article-footer">
+                                    <Link href={"/fr/blog/post/" + article.slug} className="btn-read">Lire la suite</Link>
+                                </div>
+                            </section>
+
+                        </article>
+
+                    </main>
+                </div>
+            }
+
         </section>
     );
 };

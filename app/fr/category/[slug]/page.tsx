@@ -1,4 +1,6 @@
 import './shop.css'
+import './post.css'
+
 import SectionContent from "./SectionContent";
 import Footer from "@/app/components/french/Footer/Footer";
 import HeaderSlim from "@/app/components/french/Header/HeaderSlim";
@@ -122,9 +124,13 @@ export default async function CategoryPage({
         </ul>
       </div>
 
-      <SectionContent
+   
+
+<SectionContent
         initialProducts={data.products}
         categoryName={data.name}
+        article={data.article}
+
       />
 
       <Services />

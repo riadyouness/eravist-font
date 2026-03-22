@@ -1,4 +1,6 @@
 import './shop.css'
+import './post.css'
+
 import SectionContentAr from "./SectionContent"; // Version Arabe du composant
 import FooterAr from "@/app/components/arabic/Footer/Footer";
 import HeaderSlimAr from "@/app/components/arabic/Header/HeaderSlim";
@@ -8,7 +10,7 @@ import WhatsAppButton from '@/app/components/arabic/Footer/WhatsAppButton';
 
 async function getCategory(slug: string) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
-console.log( `${API_URL}/api/categories/ar/slug/${slug}`)
+  console.log(`${API_URL}/api/categories/ar/slug/${slug}`)
   const res = await fetch(
     `${API_URL}/api/categories/ar/slug/${slug}`
   );
@@ -124,7 +126,10 @@ export default async function CategoryPageAr({
       <SectionContentAr
         initialProducts={data.products}
         categoryName={data.name}
+        article={data.article}
+
       />
+
 
       <ServicesAr />
       <WhatsAppButton />

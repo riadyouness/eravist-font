@@ -1,4 +1,6 @@
 import './shop.css'
+import './post.css'
+
 import SectionContent from "./SectionContent";
 import Footer from "@/app/components/english/Footer/Footer";
 import HeaderSlim from "@/app/components/english/Header/HeaderSlim";
@@ -25,7 +27,7 @@ export default async function CategoryPage({
 }) {
   const { slug } = await params;
   const data = await getCategory(slug);
-
+console.log
   if (!data) return null;
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -120,6 +122,8 @@ export default async function CategoryPage({
       <SectionContent
         initialProducts={data.products}
         categoryName={data.name}
+        article={data.article}
+
       />
 
 
